@@ -1,0 +1,18 @@
+# R2 部署起點（待 docker build 驗證；見 docs/technical/deployment.md）。
+services:
+  eoc:
+    build: .
+    ports:
+      - "3000:3000"
+    # 環境變數（JWT_SECRET / CWA_API_KEY / DASHBOARD_ALLOWED_ORIGIN 等）由此檔提供
+    env_file:
+      - dashboard/.env.local
+    # 資料持久化：JSON store 與 sqlite checkpoint 以 named volume 掛載，重啟不遺失
+    volumes:
+      - dashboard-data:/app/dashboard/data
+      - backend-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  dashboard-data:
+  backend-data:

@@ -1,0 +1,89 @@
+# Python runtime dependencies (all versions pinned).
+# Install: pip install -r requirements.txt   (dev/test tools: requirements-dev.txt)
+# Requires Python >= 3.11.5 (soupsieve 4.x). Resolved and tested with Python 3.11 on Windows;
+# also resolves for Linux/Windows with Python 3.12-3.13. Docker image: python:3.11-slim.
+#
+# Section 1 lists the packages the code imports or runs directly.
+# Section 2 pins every transitive dependency as well, so installs are
+# reproducible and software-composition-analysis tools see the full set.
+# Keep this file ASCII-only: some tools read it with the OS code page.
+
+# --- 1. Direct dependencies ---
+beautifulsoup4==4.14.2
+# QA sidecar service (uvicorn backend.services.qa.server:app)
+fastapi==0.136.3
+jieba==0.42.1
+# workflow graph and checkpoints (sqlite by default, postgres optional)
+langgraph==1.3.4
+langgraph-checkpoint==4.4.1
+langgraph-checkpoint-postgres==3.3.0
+langgraph-checkpoint-sqlite==3.2.0
+lxml==6.1.3
+# A5 output normalised to Traditional Chinese (Taiwan usage)
+opencc-python-reimplemented==0.1.7
+openpyxl==3.1.5
+psycopg==3.3.3
+psycopg-binary==3.3.3
+psycopg-pool==3.3.0
+pydantic==2.14.2
+# optional direct read of the board MySQL database (EOC_BOARD_DB_URL)
+PyMySQL==1.2.3
+# report rendering (.docx)
+python-docx==1.2.0
+python-dotenv==1.2.2
+PyYAML==6.0.5
+requests==2.33.1
+# Optional ML embeddings/rerank are intentionally not in the public base install.
+# A4/QA keep the documented keyword/metadata fallback when these packages are absent.
+# use the OS certificate store for HTTPS (first model download, open data)
+truststore==0.10.4
+typing_extensions==4.16.0
+urllib3==2.8.0
+uvicorn==0.49.0
+xlrd==2.0.2
+
+# --- 2. Transitive dependencies ---
+aiosqlite==0.22.1
+annotated-doc==0.0.4
+annotated-types==0.7.0
+anyio==4.14.2
+certifi==2026.11.20
+charset-normalizer==3.4.7
+click==8.3.3
+colorama==0.4.6
+distro==1.9.0
+et_xmlfile==2.0.0
+h11==0.16.0
+# httpx and httpx2 are not imported by this project. They are mandatory
+# dependencies of the packages langgraph installs, so pip always adds them:
+#   langgraph-sdk, langchain-core -> httpx  -> httpcore
+#   langsmith                     -> httpx2 -> httpcore2
+# Deleting these lines would not remove the packages, only unpin them.
+httpcore==1.0.9
+httpcore2==2.18.1
+httpx==0.29.0
+httpx2==2.18.1
+idna==3.21
+jsonpatch==1.33
+jsonpointer==3.1.1
+langchain-core==1.9.5
+langchain-protocol==0.0.22
+langgraph-prebuilt==1.1.3
+langgraph-sdk==0.4.17
+langsmith==0.17.0
+meteorjson==3.13.0
+ormsgpack==1.12.2
+packaging==26.0
+pydantic_core==2.50.2
+requests-toolbelt==1.0.0
+sniffio==1.3.1
+soupsieve==4.0.1
+sqlite-vec==0.1.9
+starlette==1.10.0
+tenacity==9.1.4
+typing-inspection==0.4.5
+tzdata==2026.1
+uuid_utils==0.14.1
+websockets==17.4
+xxhash==3.6.0
+zstandard==0.25.0

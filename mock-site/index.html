@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>臺東縣災害應變中心公告 - 模擬測試站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            background: linear-gradient(180deg, #87CEEB 0%, #E0F4FF 100%);
+            min-height: 100vh;
+        }
+
+        .test-banner {
+            background: #ff6b6b;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #87CEEB 0%, #5bb5e0 100%);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 4px solid #4aa8d8;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            color: #1a5276;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            letter-spacing: 8px;
+        }
+
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: 60vh;
+        }
+
+        .section-title {
+            background: #f5a623;
+            color: #333;
+            padding: 8px 15px;
+            margin: 20px 0 10px 0;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            background: #f0f0f0;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        .category {
+            color: #666;
+        }
+
+        .content-cell {
+            color: #333;
+        }
+
+        .info-cell {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .countdown {
+            color: #999;
+            font-size: 0.85em;
+        }
+
+        .edit-panel {
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .edit-panel h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .edit-panel textarea {
+            width: 100%;
+            height: 200px;
+            font-family: monospace;
+            font-size: 11px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .edit-panel button {
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .edit-panel button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-update {
+            background: #28a745;
+        }
+
+        .btn-reset {
+            background: #dc3545;
+        }
+
+        /* 災情情境按鈕 */
+        .scenario-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+            padding: 15px;
+            background: #e8f4fd;
+            border-radius: 8px;
+            border: 1px solid #b8daff;
+        }
+
+        .scenario-buttons h4 {
+            width: 100%;
+            color: #004085;
+            margin-bottom: 10px;
+        }
+
+        .scenario-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            color: white;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .scenario-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .scenario-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-fire {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+        }
+
+        .btn-earthquake {
+            background: linear-gradient(135deg, #795548 0%, #5d4037 100%);
+        }
+
+        .btn-flood {
+            background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+        }
+
+        .btn-typhoon {
+            background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+        }
+
+        .btn-accident {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+        }
+
+        .btn-event {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+        }
+
+        .loading-indicator {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .loading-indicator.active {
+            display: block;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="test-banner">
+        🔧 測試模擬站 - 此為內部測試用，非正式災害應變中心公告網站
+    </div>
+
+    <div class="header">
+        <h1>臺東縣災害應變中心公告</h1>
+    </div>
+
+    <div class="content">
+        <!-- 災情情境按鈕 -->
+        <div class="scenario-buttons">
+            <h4>🎯 AI 災情情境模擬 (點擊自動產生各局處回報內容)</h4>
+            <button class="scenario-btn btn-fire" onclick="generateScenario('火災')">🔥 火災</button>
+            <button class="scenario-btn btn-earthquake" onclick="generateScenario('地震')">🌋 地震</button>
+            <button class="scenario-btn btn-flood" onclick="generateScenario('水災')">🌊 水災</button>
+            <button class="scenario-btn btn-typhoon" onclick="generateScenario('颱風')">🌀 颱風</button>
+            <button class="scenario-btn btn-accident" onclick="generateScenario('重大連環車禍')">🚗 重大連環車禍</button>
+            <button class="scenario-btn btn-event" onclick="generateScenario('大型群聚活動')">🎪 大型群聚活動</button>
+        </div>
+
+        <div id="loadingIndicator" class="loading-indicator">
+            <span class="spinner"></span>
+            <span id="loadingText">AI 正在生成災情內容...</span>
+        </div>
+
+        <!-- 編輯面板 -->
+        <div class="edit-panel">
+            <h3>📝 測試資料編輯器</h3>
+            <p style="margin-bottom: 10px; color: #666;">修改下方 JSON 資料後點擊「更新測試資料」按鈕：</p>
+            <textarea id="testDataEditor"></textarea>
+            <div class="button-row">
+                <button class="btn-update" onclick="updateTestData()">🔄 更新測試資料</button>
+                <button class="btn-reset" onclick="resetToDefault()">↩️ 還原預設</button>
+                <button style="background: #17a2b8;" onclick="openDashboardAndSync()">🚀 同步至 Dashboard</button>
+            </div>
+            <div style="margin-top: 10px; padding: 10px; background: #e8f5e9; border-radius: 4px;">
+                <label style="cursor: pointer; color: #2e7d32;">
+                    <input type="checkbox" id="autoSyncCheckbox" onchange="toggleAutoSync()">
+                    🔁 自動同步模式（更新後自動通知 Dashboard 刷新）
+                </label>
+            </div>
+        </div>
+
+        <div class="section-title">■ 臺東縣洪水與淹水預警系統</div>
+        <div class="section-title">■ 災害應變中心常時開設</div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">分類</th>
+                    <th style="width: 50%;">內容 <span class="countdown">120秒後刷新頁面...</span></th>
+                    <th style="width: 35%;">負責單位 登入</th>
+                </tr>
+            </thead>
+            <tbody id="disasterTable"></tbody>
+        </table>
+    </div>
+
+    <script>
+        // 本地 LLM 設定 (Ollama)
+        const OLLAMA_URL = 'http://localhost:11434/api/generate';
+        const OLLAMA_MODEL = 'gemma4:12b'; // 已安裝的模型
+
+        // 簡體轉繁體對照表（常見字）
+        const simplifiedToTraditional = {
+            '体': '體', '国': '國', '发': '發', '关': '關', '东': '東', '书': '書', '习': '習', '乐': '樂', '云': '雲',
+            '产': '產', '亲': '親', '仅': '僅', '众': '眾', '传': '傳', '伤': '傷', '优': '優', '会': '會', '伟': '偉',
+            '价': '價', '华': '華', '单': '單', '卫': '衛', '历': '歷', '压': '壓', '厅': '廳', '县': '縣', '参': '參',
+            '双': '雙', '变': '變', '台': '臺', '叶': '葉', '号': '號', '团': '團', '图': '圖', '坏': '壞', '场': '場',
+            '备': '備', '处': '處', '头': '頭', '夺': '奪', '奖': '獎', '学': '學', '实': '實', '宾': '賓', '对': '對',
+            '导': '導', '将': '將', '岁': '歲', '岛': '島', '师': '師', '帮': '幫', '带': '帶', '广': '廣', '应': '應',
+            '庆': '慶', '开': '開', '异': '異', '张': '張', '录': '錄', '总': '總', '恋': '戀', '战': '戰', '户': '戶',
+            '护': '護', '报': '報', '拥': '擁', '挡': '擋', '据': '據', '损': '損', '换': '換', '挥': '揮', '携': '攜',
+            '摄': '攝', '权': '權', '术': '術', '机': '機', '杂': '雜', '极': '極', '构': '構', '检': '檢', '样': '樣',
+            '标': '標', '树': '樹', '桥': '橋', '档': '檔', '欢': '歡', '毕': '畢', '气': '氣', '汇': '匯', '汉': '漢',
+            '没': '沒', '沟': '溝', '泽': '澤', '济': '濟', '浙': '浙', '涌': '湧', '温': '溫', '湾': '灣', '满': '滿',
+            '滨': '濱', '灾': '災', '灯': '燈', '点': '點', '热': '熱', '爱': '愛', '牵': '牽', '状': '狀', '独': '獨',
+            '环': '環', '现': '現', '玛': '瑪', '电': '電', '画': '畫', '监': '監', '盘': '盤', '着': '著', '矿': '礦',
+            '码': '碼', '确': '確', '碍': '礙', '离': '離', '积': '積', '称': '稱', '种': '種', '类': '類', '红': '紅',
+            '纟': '糹', '线': '線', '纪': '紀', '练': '練', '组': '組', '织': '織', '终': '終', '统': '統', '结': '結',
+            '经': '經', '续': '續', '维': '維', '绝': '絕', '给': '給', '绕': '繞', '网': '網', '罗': '羅', '职': '職',
+            '联': '聯', '肃': '肅', '胜': '勝', '脑': '腦', '脸': '臉', '舰': '艦', '节': '節', '获': '獲', '萧': '蕭',
+            '营': '營', '蓝': '藍', '藏': '藏', '虑': '慮', '虽': '雖', '蚂': '螞', '蛮': '蠻', '补': '補', '观': '觀',
+            '规': '規', '览': '覽', '角': '角', '计': '計', '订': '訂', '认': '認', '许': '許', '论': '論', '设': '設',
+            '证': '證', '诉': '訴', '话': '話', '详': '詳', '语': '語', '说': '說', '请': '請', '读': '讀', '课': '課',
+            '调': '調', '谈': '談', '谢': '謝', '让': '讓', '议': '議', '质': '質', '资': '資', '赢': '贏', '赵': '趙',
+            '车': '車', '转': '轉', '轻': '輕', '载': '載', '边': '邊', '达': '達', '运': '運', '进': '進', '远': '遠',
+            '连': '連', '选': '選', '递': '遞', '通': '通', '速': '速', '逻': '邏', '邮': '郵', '郑': '鄭', '释': '釋',
+            '里': '里', '针': '針', '银': '銀', '错': '錯', '键': '鍵', '镇': '鎮', '门': '門', '间': '間', '队': '隊',
+            '阳': '陽', '阴': '陰', '阵': '陣', '阶': '階', '难': '難', '险': '險', '随': '隨', '隐': '隱', '集': '集',
+            '电': '電', '霜': '霜', '页': '頁', '项': '項', '预': '預', '顿': '頓', '领': '領', '题': '題', '颜': '顏',
+            '飞': '飛', '饭': '飯', '驻': '駐', '验': '驗', '骑': '騎', '鱼': '魚', '鹏': '鵬', '齐': '齊', '龙': '龍',
+            '医': '醫', '仿': '彷', '佣': '傭', '儿': '兒', '兰': '蘭', '农': '農', '冲': '衝', '净': '淨', '凤': '鳳',
+            '刘': '劉', '创': '創', '则': '則', '删': '刪', '别': '別', '剧': '劇', '办': '辦', '动': '動', '劝': '勸',
+            '励': '勵', '务': '務', '势': '勢', '匀': '勻', '区': '區', '医': '醫', '卢': '盧', '卫': '衛', '印': '印',
+            '厂': '廠', '厕': '廁', '厘': '釐', '厢': '廂', '厦': '廈', '县': '縣', '叁': '叄', '叶': '葉', '听': '聽',
+            '咔': '喀', '咱': '咱', '员': '員', '哒': '噠', '响': '響', '唤': '喚', '啥': '啥', '器': '器', '回': '回',
+            '围': '圍', '图': '圖', '圆': '圓', '圣': '聖', '场': '場', '坞': '塢', '垃': '垃', '埚': '堝', '域': '域',
+            '堤': '堤', '塔': '塔', '塞': '塞', '壮': '壯', '备': '備', '复': '復', '够': '夠', '奥': '奧', '奸': '姦',
+            '妆': '妝', '妈': '媽', '姗': '姍', '娱': '娛', '妇': '婦', '妻': '妻', '婴': '嬰', '孙': '孫', '宁': '寧',
+            '审': '審', '宏': '宏', '实': '實', '宪': '憲', '宫': '宮', '宽': '寬', '宾': '賓', '寿': '壽', '层': '層',
+            '属': '屬', '崎': '崎', '嵌': '嵌', '州': '州', '巧': '巧', '币': '幣', '帖': '帖', '帜': '幟', '帧': '幀',
+            '师': '師', '帮': '幫', '帷': '帷', '干': '幹', '并': '並', '庄': '莊', '庆': '慶', '库': '庫', '庭': '庭',
+            '废': '廢', '廖': '廖', '异': '異', '弃': '棄', '张': '張', '弥': '彌', '彦': '彥', '彩': '彩', '录': '錄',
+            '归': '歸', '念': '念', '态': '態', '怀': '懷', '悬': '懸', '惠': '惠', '惩': '懲', '愤': '憤', '愿': '願',
+            '慧': '慧', '慰': '慰', '懒': '懶', '戏': '戲', '战': '戰', '戴': '戴', '扑': '撲', '扣': '扣', '执': '執',
+            '托': '托', '报': '報', '护': '護', '担': '擔', '拒': '拒', '拟': '擬', '拣': '揀', '拥': '擁', '择': '擇',
+            '挂': '掛', '挡': '擋', '挤': '擠', '挪': '挪', '挺': '挺', '捡': '撿', '换': '換', '捣': '搗', '据': '據',
+            '损': '損', '铸': '鑄', '铺': '鋪', '销': '銷', '锁': '鎖', '锅': '鍋', '锋': '鋒', '错': '錯', '锡': '錫',
+            '锦': '錦', '键': '鍵', '锭': '錠', '镇': '鎮', '镜': '鏡', '镶': '鑲', '长': '長', '门': '門', '闭': '閉',
+            '闯': '闖', '问': '問', '闲': '閒', '间': '間', '闷': '悶', '闻': '聞', '阀': '閥', '阁': '閣', '阅': '閱',
+            '阳': '陽', '阴': '陰', '阵': '陣', '阶': '階', '际': '際', '陆': '陸', '陈': '陳', '陕': '陝', '险': '險',
+            '须': '須', '颁': '頒', '顾': '顧', '颠': '顛', '餐': '餐', '饰': '飾', '饱': '飽', '饲': '飼', '驰': '馳',
+            '驱': '驅', '驳': '駁', '驶': '駛', '驾': '駕', '骗': '騙', '骚': '騷', '骤': '驟', '骨': '骨', '鹤': '鶴',
+            '鲜': '鮮', '鸿': '鴻', '鸡': '雞', '麦': '麥', '黄': '黃', '龄': '齡', '龟': '龜'
+        };
+
+        // 簡體轉繁體函數
+        function convertToTraditional(text) {
+            if (!text) return text;
+            let result = text;
+            for (const [simplified, traditional] of Object.entries(simplifiedToTraditional)) {
+                result = result.split(simplified).join(traditional);
+            }
+            return result;
+        }
+
+        // 離線模式的災情模板（當 API 配額用完時使用）
+        const offlineTemplates = {
+            "火災": {
+                "重要即時訊息": "台東市中心發生火災，消防隊已出動搶救中",
+                "停班停課": "火災區域周邊學校暫停上課",
+                "維生管線(電力)": "火災區域已斷電處理，周邊用戶暫停供電",
+                "維生管線(自來水)": "消防用水調度中，供水正常",
+                "維生管線(通訊)": "通訊設施正常運作",
+                "人員傷亡": "目前無人員傷亡回報",
+                "消防救災": "出動消防車8輛、救護車2輛，現場搶救中",
+                "土石流警戒": "無相關警戒",
+                "交通運輸(道路)": "火災區域周邊道路管制中",
+                "疏散撤離": "已疏散周邊居民50人",
+                "收容安置": "開設臨時收容所1處",
+                "新聞發佈": "將於14:00召開記者會說明"
+            },
+            "地震": {
+                "重要即時訊息": "發生規模5.2地震，震央位於台東外海",
+                "停班停課": "部分學校進行建物安檢，停課半日",
+                "維生管線(電力)": "部分區域電力中斷，搶修中",
+                "維生管線(自來水)": "管線檢查中，部分區域水壓不足",
+                "維生管線(通訊)": "行動通訊基地台正常運作",
+                "人員傷亡": "輕傷3人，已送醫治療",
+                "消防救災": "出動搜救隊2組，進行建物安全檢查",
+                "土石流警戒": "山區道路進行巡查中",
+                "交通運輸(道路)": "省道台9線部分路段落石清理中",
+                "疏散撤離": "危險建物住戶已撤離",
+                "收容安置": "備妥收容所3處待命",
+                "新聞發佈": "地震相關資訊持續更新中"
+            },
+            "水災": {
+                "重要即時訊息": "豪雨造成多處積水，請民眾注意安全",
+                "停班停課": "低窪地區學校停課",
+                "維生管線(電力)": "積水區域預防性斷電",
+                "維生管線(自來水)": "原水濁度升高，加強淨水處理",
+                "維生管線(通訊)": "通訊正常",
+                "人員傷亡": "無人員傷亡",
+                "消防救災": "出動橡皮艇5艘進行救援",
+                "土石流警戒": "發布黃色警戒3區",
+                "水位警戒": "太麻里溪水位超過警戒線",
+                "交通運輸(道路)": "多處道路積水封閉",
+                "疏散撤離": "低窪區域居民預防性撤離中",
+                "收容安置": "開設收容所2處，收容32人"
+            },
+            "颱風": {
+                "重要即時訊息": "強颱來襲，全縣進入警戒狀態",
+                "停班停課": "明日全縣停班停課",
+                "維生管線(電力)": "預備搶修人力待命，目前正常供電",
+                "維生管線(自來水)": "儲水設施滿載，供水無虞",
+                "維生管線(通訊)": "加強基地台防護措施",
+                "人員傷亡": "暫無傷亡通報",
+                "消防救災": "全員待命，準備防颱整備",
+                "土石流警戒": "發布紅色警戒2區，黃色警戒5區",
+                "港口及漁船災害": "漁船已全數進港避風",
+                "交通運輸(道路)": "南迴公路預警性封閉",
+                "疏散撤離": "山區部落預防性撤離進行中",
+                "收容安置": "開設11處避難收容所"
+            },
+            "重大連環車禍": {
+                "重要即時訊息": "台9線發生重大連環車禍，多人受傷",
+                "停班停課": "無影響",
+                "維生管線(電力)": "電力設施正常",
+                "維生管線(自來水)": "供水正常",
+                "維生管線(通訊)": "通訊正常",
+                "人員傷亡": "重傷5人、輕傷12人，已送各醫院救治",
+                "消防救災": "出動救護車6輛、消防車2輛",
+                "交通運輸(道路)": "台9線雙向封閉，車輛改道",
+                "疏散撤離": "無需撤離",
+                "收容安置": "無需收容",
+                "新聞發佈": "將於15:00發布最新傷亡統計"
+            },
+            "大型群聚活動": {
+                "重要即時訊息": "熱氣球嘉年華活動期間，請注意交通管制",
+                "停班停課": "無影響",
+                "維生管線(電力)": "活動現場供電正常",
+                "維生管線(自來水)": "供水正常",
+                "維生管線(通訊)": "增設臨時基地台，通訊順暢",
+                "人員傷亡": "無傷亡",
+                "消防救災": "現場部署消防車2輛、救護車3輛待命",
+                "交通運輸(道路)": "周邊道路實施交通管制",
+                "疏散撤離": "規劃緊急疏散動線",
+                "收容安置": "無需收容",
+                "新聞發佈": "活動順利進行中，預計10萬人次參與"
+            }
+        };
+
+        // 使用離線模板生成災情
+        function generateOffline(disasterType) {
+            const template = offlineTemplates[disasterType];
+            if (!template) return false;
+
+            const now = new Date().toLocaleString('zh-TW', {
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+            }).replace(/\//g, '-');
+
+            let updated = 0;
+            currentData.forEach((item, index) => {
+                const content = template[item.category];
+                if (content) {
+                    currentData[index].content = `【${disasterType}】${content}`;
+                    currentData[index].timestamp = now;
+                    updated++;
+                }
+            });
+
+            renderTable(currentData);
+            document.getElementById('testDataEditor').value = JSON.stringify(currentData, null, 2);
+            localStorage.setItem('mockDisasterData', JSON.stringify(currentData, null, 2));
+
+            alert(`✅ 「${disasterType}」情境已生成完成！（離線模式）\n共更新 ${updated} 個局處`);
+            return true;
+        }
+
+        // 完整預設測試資料 (所有局處 - 與正式網站同步)
+        const defaultData = [
+            { category: "重要即時訊息", content: "暫時無更新資料", timestamp: "2026-01-15 10:06:18", department: "臺東縣政府", phone: "089-000000" },
+            { category: "停班停課", content: "暫時無更新資料", timestamp: "2026-01-15 10:06:28", department: "人事處", phone: "089-000000" },
+            { category: "維生管線(電力)", content: "暫時無更新資料", timestamp: "2026-01-15 10:06:34", department: "台灣電力股份有限公司臺東區營業處", phone: "089-000000" },
+            { category: "維生管線(自來水)", content: "暫時無更新資料", timestamp: "2026-01-15 10:06:41", department: "台灣自來水股份有限公司第十區管理處", phone: "089-000000" },
+            { category: "維生管線(通訊)", content: "暫時無更新資料", timestamp: "2026-01-15 10:06:48", department: "中華電信股份有限公司臺東營運處", phone: "089-000000" },
+            { category: "人員傷亡", content: "(無)", timestamp: "", department: "臺東縣衛生局", phone: "089-000000" },
+            { category: "消防救災", content: "(無)", timestamp: "", department: "臺東縣消防局", phone: "089-000000" },
+            { category: "土石流警戒", content: "(無)", timestamp: "", department: "農業處", phone: "089-000000" },
+            { category: "港口及漁船災害", content: "(無)", timestamp: "", department: "農業處", phone: "089-000000" },
+            { category: "水位警戒", content: "(無)", timestamp: "", department: "建設處", phone: "089-000000" },
+            { category: "交通運輸(鐵路、公車、船班、航空)", content: "(無)", timestamp: "", department: "觀光發展處", phone: "089-000000" },
+            { category: "交通運輸(道路)", content: "(無)", timestamp: "", department: "交通及養護工程處", phone: "089-000000" },
+            { category: "交通運輸(道路)", content: "(無)", timestamp: "", department: "交通部公路局南區養護工程分局台東工務段", phone: "089-000000" },
+            { category: "交通運輸(道路)", content: "(無)", timestamp: "", department: "原住民族行政處", phone: "089-000000" },
+            { category: "交通運輸(道路)", content: "(無)", timestamp: "", department: "臺東縣警察局", phone: "089-000000" },
+            { category: "疏散撤離", content: "(無)", timestamp: "", department: "民政處", phone: "089-000000" },
+            { category: "收容安置", content: "(無)", timestamp: "", department: "社會處", phone: "089-000000" },
+            { category: "新聞發佈", content: "(無)", timestamp: "", department: "國際發展及計畫處", phone: "089-000000" },
+            { category: "兵力支援", content: "(無)", timestamp: "", department: "陸軍臺東地區指揮部", phone: "089-000000" },
+            { category: "兵力支援", content: "(無)", timestamp: "", department: "臺東縣後備指揮部", phone: "089-000000" },
+            { category: "海域", content: "(無)", timestamp: "", department: "海巡署東部分署", phone: "089-000000" },
+            { category: "縣府文化活動", content: "(無)", timestamp: "", department: "文化處", phone: "089-000000" },
+            { category: "(經濟發展相關)", content: "(無)", timestamp: "", department: "臺東縣政府財政及經濟發展處", phone: "089-000000" },
+            { category: "學校災損情形", content: "(無)", timestamp: "", department: "教育處", phone: "089-000000" },
+            { category: "環境管理", content: "(無)", timestamp: "", department: "臺東縣環境保護局", phone: "089-000000" },
+            { category: "稅務減免", content: "(無)", timestamp: "", department: "稅務局", phone: "089-000000" },
+            { category: "民生基礎設施災害損失情形", content: "(無)", timestamp: "", department: "台灣電力股份有限公司臺東區營業處", phone: "089-000000" }
+        ];
+
+
+        let currentData = [...defaultData];
+
+        function renderTable(data) {
+            const tbody = document.getElementById('disasterTable');
+            tbody.innerHTML = data.map(item => `
+                <tr>
+                    <td class="category">${item.category}</td>
+                    <td class="content-cell">${item.content || ''}</td>
+                    <td class="info-cell">
+                        ${item.timestamp || ''}<br>
+                        ${item.department}<br>
+                        ${item.phone}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function updateTestData() {
+            try {
+                const editor = document.getElementById('testDataEditor');
+                const data = JSON.parse(editor.value);
+                currentData = data;
+                renderTable(data);
+
+                // 儲存到 localStorage (備用)
+                localStorage.setItem('mockDisasterData', editor.value);
+
+                // 傳送到後端伺服器儲存為檔案
+                try {
+                    const response = await fetch('/update-data', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: editor.value
+                    });
+
+                    if (response.ok) {
+                        console.log('✅ 資料已同步至伺服器檔案');
+                        // 如果開啟自動同步，通知 Dashboard
+                        if (autoSyncEnabled) {
+                            notifyDashboard();
+                            alert('✅ 測試資料已更新！Dashboard 將自動刷新\n共 ' + data.length + ' 筆');
+                        } else {
+                            alert('✅ 測試資料已更新並同步至伺服器！\n共 ' + data.length + ' 筆\n\n💡 提示：開啟自動同步可讓 Dashboard 自動刷新');
+                        }
+                    } else {
+                        throw new Error('Server storage failed');
+                    }
+                } catch (serverErr) {
+                    console.warn('無法連接後端儲存服務，僅更新前端顯示', serverErr);
+                    alert('⚠️ 資料僅更新於瀏覽器（無法寫入檔案）\n請確認 mock_server.py 是否正在運行');
+                }
+
+            } catch (e) {
+                alert('❌ JSON 格式錯誤：' + e.message);
+            }
+        }
+
+        // 自動同步功能
+        let autoSyncEnabled = false;
+        const syncChannel = new BroadcastChannel('eoc-sync-channel');
+
+        function toggleAutoSync() {
+            autoSyncEnabled = document.getElementById('autoSyncCheckbox').checked;
+            localStorage.setItem('autoSyncEnabled', autoSyncEnabled);
+            console.log('自動同步模式:', autoSyncEnabled ? '開啟' : '關閉');
+        }
+
+        function notifyDashboard() {
+            // 透過 BroadcastChannel 通知 Dashboard 刷新
+            syncChannel.postMessage({ type: 'DATA_UPDATED', timestamp: new Date().toISOString() });
+            console.log('📡 已發送同步通知至 Dashboard');
+        }
+
+        function openDashboardAndSync() {
+            // 先儲存資料
+            updateTestData();
+            // 開啟 Dashboard 並帶參數
+            const dashboardUrl = 'http://localhost:3000/?autoFetch=true&env=test&t=' + Date.now();
+            window.open(dashboardUrl, 'eoc-dashboard');
+            console.log('🚀 已開啟 Dashboard 並觸發自動擷取');
+        }
+
+        function resetToDefault() {
+            currentData = [...defaultData];
+            const editor = document.getElementById('testDataEditor');
+            editor.value = JSON.stringify(defaultData, null, 2);
+            renderTable(defaultData);
+            localStorage.removeItem('mockDisasterData');
+            alert('✅ 已還原為預設資料！');
+        }
+
+        // AI 災情情境生成
+        async function generateScenario(disasterType) {
+            const buttons = document.querySelectorAll('.scenario-btn');
+            const loading = document.getElementById('loadingIndicator');
+            const loadingText = document.getElementById('loadingText');
+
+            // 禁用所有按鈕
+            buttons.forEach(btn => btn.disabled = true);
+            loading.classList.add('active');
+            loadingText.textContent = `🤖 AI 正在生成「${disasterType}」情境的災情回報內容...`;
+
+            try {
+                const prompt = `你是臺東縣災害應變中心的模擬系統。請針對「${disasterType}」災害情境，為以下各局處生成詳細的災情回報內容。
+
+要求：
+1. 每個局處產生一段詳細的回報內容（80-150字）
+2. 內容要包含具體的數據（人數、時間、地點、數量等）
+3. 描述要詳細，像真實的政府公文報告
+4. 使用繁體中文
+5. 回報內容要包含：狀況描述、處置作為、目前進度
+
+局處清單（共${currentData.length}個）：
+${currentData.slice(0, 15).map((item, i) => `${i}. ${item.category} - ${item.department}`).join('\n')}
+
+請直接輸出 JSON 陣列，不要有其他文字，格式：
+[{"index":0,"content":"詳細回報內容"},{"index":1,"content":"詳細回報內容"}]`;
+
+                console.log('發送本地 LLM 請求...');
+                const response = await fetch(OLLAMA_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        model: OLLAMA_MODEL,
+                        prompt: prompt,
+                        stream: false,
+                        options: {
+                            temperature: 0.7,
+                            num_predict: 2048
+                        }
+                    })
+                });
+
+                console.log('LLM 回應狀態:', response.status);
+
+                // 如果 Ollama 未啟動或連接失敗，使用離線模式
+                if (response.status === 0 || response.status >= 500) {
+                    console.log('本地 LLM 連接失敗，切換到離線模式');
+                    buttons.forEach(btn => btn.disabled = false);
+                    loading.classList.remove('active');
+
+                    if (confirm('⚠️ 無法連接本地 LLM\n\n請確認 Ollama 已啟動 (ollama serve)\n\n是否使用離線模式生成預設災情？')) {
+                        generateOffline(disasterType);
+                    }
+                    return;
+                }
+
+                // 處理連接失敗的情況（Ollama 未啟動）
+                if (!response.ok) {
+                    console.error('LLM 錯誤:', response.status);
+                    throw new Error(`本地 LLM 連接失敗 (${response.status})。請確認 Ollama 已啟動並安裝了 ${OLLAMA_MODEL} 模型`);
+                }
+
+                const result = await response.json();
+                console.log('LLM 完整回應:', result);
+
+                // Ollama 的回應格式是 { response: "..." }
+                const text = result.response || '';
+                console.log('LLM 回應文字:', text);
+
+                if (!text) {
+                    throw new Error('LLM 沒有返回任何內容');
+                }
+
+                // 更積極的 JSON 解析
+                let contents = null;
+
+                // 方法1: 直接匹配 JSON 陣列
+                let jsonMatch = text.match(/\[\s*\{[\s\S]*?\}\s*\]/);
+                if (jsonMatch) {
+                    try {
+                        contents = JSON.parse(jsonMatch[0]);
+                    } catch (e) {
+                        console.log('方法1解析失敗:', e);
+                    }
+                }
+
+                // 方法2: 去除 markdown 代碼塊
+                if (!contents) {
+                    const cleanText = text.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
+                    jsonMatch = cleanText.match(/\[\s*\{[\s\S]*?\}\s*\]/);
+                    if (jsonMatch) {
+                        try {
+                            contents = JSON.parse(jsonMatch[0]);
+                        } catch (e) {
+                            console.log('方法2解析失敗:', e);
+                        }
+                    }
+                }
+
+                // 方法3: 嘗試解析整個回應
+                if (!contents) {
+                    try {
+                        contents = JSON.parse(text.trim());
+                    } catch (e) {
+                        console.log('方法3解析失敗:', e);
+                    }
+                }
+
+                if (contents && Array.isArray(contents)) {
+                    const now = new Date().toLocaleString('zh-TW', {
+                        year: 'numeric', month: '2-digit', day: '2-digit',
+                        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+                    }).replace(/\//g, '-');
+
+                    // 更新資料
+                    let updated = 0;
+                    contents.forEach(item => {
+                        if (item.index !== undefined && currentData[item.index] && item.content) {
+                            // 簡體轉繁體
+                            const traditionalContent = convertToTraditional(item.content);
+                            currentData[item.index].content = `【${disasterType}】${traditionalContent}`;
+                            currentData[item.index].timestamp = now;
+                            updated++;
+                        }
+                    });
+
+                    // 更新顯示
+                    renderTable(currentData);
+                    document.getElementById('testDataEditor').value = JSON.stringify(currentData, null, 2);
+                    localStorage.setItem('mockDisasterData', JSON.stringify(currentData, null, 2));
+
+                    alert(`✅ 「${disasterType}」情境已生成完成！共更新 ${updated} 個局處`);
+                } else {
+                    console.error('無法解析的回應:', text);
+                    throw new Error('無法解析 AI 回應格式，請查看 Console 了解詳情');
+                }
+            } catch (error) {
+                console.error('AI 生成錯誤:', error);
+                alert('❌ AI 生成失敗：' + error.message + '\n\n請開啟瀏覽器 F12 Console 查看詳細錯誤');
+            } finally {
+                buttons.forEach(btn => btn.disabled = false);
+                loading.classList.remove('active');
+            }
+        }
+
+        // 初始化
+        window.onload = function () {
+            const saved = localStorage.getItem('mockDisasterData');
+            const editor = document.getElementById('testDataEditor');
+
+            if (saved) {
+                try {
+                    currentData = JSON.parse(saved);
+                    editor.value = saved;
+                    renderTable(currentData);
+                } catch (e) {
+                    currentData = [...defaultData];
+                    editor.value = JSON.stringify(defaultData, null, 2);
+                    renderTable(defaultData);
+                }
+            } else {
+                editor.value = JSON.stringify(defaultData, null, 2);
+                renderTable(defaultData);
+            }
+        };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+# Ruff config — audit §3.12（2026-05-16）
+# 啟用基礎規則：E (pycodestyle errors) + F (pyflakes) + I (import sort) + B (bugbear)
+# 不啟用過嚴規則（D docstring / N naming）避免大量 noise
+
+line-length = 100
+target-version = "py311"
+exclude = [
+    ".venv", "venv", "__pycache__", ".next",
+    "node_modules", "build", "dist",
+    "歷年處置報告", "recently year report",
+    "docs", "tests/fixtures",
+]
+
+[lint]
+select = ["E", "F", "I", "B"]
+ignore = [
+    "E501",   # line-too-long 改用 line-length 控制；長字串 / 中文文檔字符長度計算寬鬆
+    "B008",   # do-not-perform-function-call-in-default-argument（Pydantic Field 樣式廣泛用）
+    "B904",   # raise-without-from-inside-except（多處故意吞例外 + log warning）
+]
+
+[lint.per-file-ignores]
+"tests/**" = ["F401", "F841"]   # 測試檔允許未使用 import / variable
+"backend/agents/a4_context_manager.py" = ["F401"]   # back-compat re-export
+"backend/services/privacy_classifier.py" = ["F401"]  # back-compat shim
+"backend/isa/primitives.py" = ["F401"]  # back-compat re-export
+"backend/utils/__init__.py" = ["F401"]  # re-export
+"backend/services/privacy/__init__.py" = ["F401"]  # re-export
+
+[format]
+quote-style = "double"
+indent-style = "space"

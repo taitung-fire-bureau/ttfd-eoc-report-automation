@@ -1,0 +1,12 @@
+# Quick reports only: no AI models, Torch, LangGraph or QA sidecar.
+python-dotenv==1.2.2
+pydantic==2.14.2
+requests==2.33.1
+beautifulsoup4==4.14.2
+PyYAML==6.0.5
+python-docx==1.2.0
+openpyxl==3.1.5
+xlrd==2.0.2
+lxml==6.1.0
+PyMySQL==1.2.3
+typing_extensions==4.16.0

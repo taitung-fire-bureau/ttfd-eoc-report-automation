@@ -1,0 +1,23 @@
+# Repo line-ending policy: store text as LF, auto-detect text vs binary.
+# Added 2026-06-19 to stop CRLF/LF churn polluting diffs on Windows checkouts.
+* text=auto eol=lf
+
+# Explicit binaries — never normalize EOL, never diff as text.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.xlsx binary
+*.xls  binary
+*.docx binary
+*.pptx binary
+*.db   binary
+*.sqlite binary
+*.sqlite3 binary
+*.zip  binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.otf  binary

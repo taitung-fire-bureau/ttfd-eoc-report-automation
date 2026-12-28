@@ -1,0 +1,483 @@
+{
+  "rainfall": [
+    {
+      "name": "南美山",
+      "town": "成功鎮",
+      "hr1": "0.0",
+      "hr3": "0.5",
+      "hr24": "4.0",
+      "_source": {
+        "label": "[來源:氣象署API O-A0002-001]",
+        "obsTime": "2026-02-05T12:20:00+08:00",
+        "stationId": "C1S870"
+      }
+    },
+    {
+      "name": "成功",
+      "town": "成功鎮",
+      "hr1": "0.0",
+      "hr3": "0.0",
+      "hr24": "1.5",
+      "_source": {
+        "label": "[來源:氣象署API O-A0002-001]",
+        "obsTime": "2026-02-05T12:20:00+08:00",
+        "stationId": "467610"
+      }
+    },
+    {
+      "name": "臺東",
+      "town": "臺東市",
+      "hr1": "0.0",
+      "hr3": "0.0",
+      "hr24": "0.5",
+      "_source": {
+        "label": "[來源:氣象署API O-A0002-001]",
+        "obsTime": "2026-02-05T12:20:00+08:00",
+        "stationId": "467660"
+      }
+    },
+    {
+      "name": "大武",
+      "town": "大武鄉",
+      "hr1": "0.0",
+      "hr3": "0.0",
+      "hr24": "5.0",
+      "_source": {
+        "label": "[來源:氣象署API O-A0002-001]",
+        "obsTime": "2026-02-05T12:20:00+08:00",
+        "stationId": "467540"
+      }
+    },
+    {
+      "name": "蘭嶼",
+      "town": "蘭嶼鄉",
+      "hr1": "0.0",
+      "hr3": "0.0",
+      "hr24": "9.5",
+      "_source": {
+        "label": "[來源:氣象署API O-A0002-001]",
+        "obsTime": "2026-02-05T12:20:00+08:00",
+        "stationId": "467620"
+      }
+    }
+  ],
+  "wind": [
+    {
+      "name": "蘭嶼",
+      "town": "蘭嶼鄉",
+      "windSpeed": "6.3",
+      "windDir": "90.0",
+      "gust": "-",
+      "_source": {
+        "label": "[來源:氣象署API O-A0001-001]",
+        "obsTime": "2026-02-05T12:00:00+08:00",
+        "stationId": "467620"
+      }
+    },
+    {
+      "name": "牛頭山",
+      "town": "綠島鄉",
+      "windSpeed": "5.6",
+      "windDir": "123.0",
+      "gust": "-",
+      "_source": {
+        "label": "[來源:氣象署API O-A0001-001]",
+        "obsTime": "2026-02-05T12:00:00+08:00",
+        "stationId": "C0SD40"
+      }
+    },
+    {
+      "name": "綠島",
+      "town": "綠島鄉",
+      "windSpeed": "3.9",
+      "windDir": "133.0",
+      "gust": "-",
+      "_source": {
+        "label": "[來源:氣象署API O-A0001-001]",
+        "obsTime": "2026-02-05T12:00:00+08:00",
+        "stationId": "C0S730"
+      }
+    },
+    {
+      "name": "測試高中",
+      "town": "蘭嶼鄉",
+      "windSpeed": "3.8",
+      "windDir": "154.0",
+      "gust": "-",
+      "_source": {
+        "label": "[來源:氣象署API O-A0001-001]",
+        "obsTime": "2026-02-05T12:00:00+08:00",
+        "stationId": "C0S900"
+      }
+    },
+    {
+      "name": "美和",
+      "town": "太麻里鄉",
+      "windSpeed": "3.5",
+      "windDir": "131.0",
+      "gust": "-",
+      "_source": {
+        "label": "[來源:氣象署API O-A0001-001]",
+        "obsTime": "2026-02-05T12:00:00+08:00",
+        "stationId": "C0SB10"
+      }
+    }
+  ],
+  "disasters": [
+    {
+      "category": "重要即時訊息",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日14時30分，位於臺9線168公里處。造成3人死亡，10人受傷。目前尚有5名傷者留院治療，情況穩定。已通知消防局前往處理，並增派救護車及警力現場維持秩序。",
+      "department": "臺東縣政府",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "停班停課",
+      "content": "【重大連環車禍】因應2023年5月7日發生的重大連環車禍，縣府宣布自即日起至事件處理完畢前停班停課。請各單位於校園內加強學生安全教育，並提醒家長注意交通安全。",
+      "department": "人事處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "維生管線(電力)",
+      "content": "【重大連環車禍】截至2023年5月7日18時，臺東區營業處已派遣應急發電車至現場支援，確保災區周邊地區的電力供應未受重大影響。",
+      "department": "台灣電力股份有限公司臺東區營業處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "維生管線(自來水)",
+      "content": "【重大連環車禍】自2023年5月7日14時起，臺東第十區管理處已啟動緊急供水機制，並指派人員前往事發地點附近檢查供水設施，目前尚無水壓下降或停水情況。",
+      "department": "台灣自來水股份有限公司第十區管理處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "維生管線(通訊)",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日14時30分，臺東地區通訊未受重大影響。已通知各電信業者密切監控系統狀態，確保緊急通聯無虞。",
+      "department": "中華電信股份有限公司臺東營運處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "人員傷亡",
+      "content": "【重大連環車禍】2023年5月7日下午14時30分發生的重大連環車禍造成3人死亡、10人受傷。衛生局已派遣救護車及醫護人員至現場進行初步急救，並緊急轉運重傷者至測試醫院乙救治。",
+      "department": "臺東縣衛生局",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "消防救災",
+      "content": "【重大連環車禍】2023年5月7日下午14時30分發生的重大連環車禍造成2輛大卡車與8輛小客車相撞。消防局已派遣4隊救火車及32名消防人員前往現場進行救援，並協同交通單位導引交通。",
+      "department": "臺東縣消防局",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "土石流警戒",
+      "content": "【重大連環車禍】目前未接獲因重大連環車禍導致土石流災害的報告。但為確保安全，農業處正密切關注當地氣象狀況，並隨時準備應變措施。",
+      "department": "農業處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "港口及漁船災害",
+      "content": "【重大連環車禍】2023年5月7日下午14時30分發生的重大連環車禍尚未影響港口及漁船，但農業處已加強巡視，密切監控相關海域動態，以防範可能的次生災害。",
+      "department": "農業處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "水位警戒",
+      "content": "【重大連環車禍】2023年5月7日下午14時30分發生的重大連環車禍暫未影響水位，建設處正進行現場勘查，確保無危機。",
+      "department": "建設處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "交通運輸(鐵路、公車、船班、航空)",
+      "content": "【重大連環車禍】由於2023年5月7日發生的重大連環車禍造成臺9線堵塞，觀光發展處即時宣布取消或調整部分交通運輸班次，並透過各種管道發布最新資訊，提醒民眾注意安全並選擇替代行車路徑。",
+      "department": "觀光發展處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "交通運輸(鐵路、公車、船班、航空)",
+      "content": "【重大連環車禍】2023年5月7日下午14時30分發生的重大連環車禍造成臺9線堵塞，交通及養護工程處即時啟動應變機制，增派人員現場維持秩序並導引交通。",
+      "department": "交通及養護工程處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "交通運輸(道路)",
+      "content": "【重大連環車禍】因應2023年5月7日重大連環車禍，交通及養護工程處已於臺9線168公里處放置警示標誌並安排清障作業。",
+      "department": "交通及養護工程處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "交通運輸(道路)",
+      "content": "【重大連環車禍】2023年5月7日下午14時30分發生的重大連環車禍造成臺9線堵塞，交通部公路局南區養護工程分局臺東工務段即時派遣人員前往現場支援清障作業。",
+      "department": "交通部公路局南區養護工程分局台東工務段",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "交通運輸(道路)",
+      "content": "【重大連環車禍】因應2023年5月7日重大連環車禍，原住民族行政處已於臺9線周邊部落加強巡守，並通知當地居民注意安全。",
+      "department": "原住民族行政處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "交通運輸(道路)",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日下午14時30分，造成臺9線交通嚴重堵塞。交通及養護工程處即時協調公路局南區分局、警消單位共同處理。目前現場秩序已初步恢復。",
+      "department": "臺東縣警察局",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "疏散撤離",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日下午14時30分，造成臺9線交通嚴重堵塞。觀光發展處即時協調公路局南區分局、警消單位共同處理。目前現場秩序已初步恢復。",
+      "department": "民政處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "收容安置",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日下午14時30分，造成臺9線交通嚴重堵塞。觀光發展處即時協調公路局南區分局、警消單位共同處理。目前現場秩序已初步恢復。",
+      "department": "社會處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "新聞發佈",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日下午14時30分，造成臺9線交通嚴重堵塞。原住民族行政處即時協調公路局南區分局、警消單位共同處理。目前現場秩序已初步恢復。",
+      "department": "國際發展及計畫處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "兵力支援",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日下午14時30分，造成臺9線交通嚴重堵塞。原住民族行政處即時協調公路局南區分局、警消單位共同處理。目前現場秩序已初步恢復。",
+      "department": "陸軍臺東地區指揮部",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "兵力支援",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日下午14時30分，造成臺9線交通嚴重堵塞。觀光發展處即時協調公路局南區分局、警消單位共同處理。目前現場秩序已初步恢復。",
+      "department": "臺東縣後備指揮部",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "海域",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日下午14時30分，造成臺9線交通嚴重堵塞。原住民族行政處即時協調公路局南區分局、警消單位共同處理。目前現場秩序已初步恢復。",
+      "department": "海巡署東部分署",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "縣府文化活動",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日下午14時30分，造成臺9線交通嚴重堵塞。觀光發展處即時協調公路局南區分局、警消單位共同處理。目前現場秩序已初步恢復。",
+      "department": "文化處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "縣府文化活動",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日下午14時30分，造成臺9線交通嚴重堵塞。原住民族行政處即時協調公路局南區分局、警消單位共同處理。目前現場秩序已初步恢復。",
+      "department": "臺東縣政府財政及經濟發展處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "學校災損情形",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日下午14時30分，造成臺9線交通嚴重堵塞。原住民族行政處即時協調公路局南區分局、警消單位共同處理。目前現場秩序已初步恢復。",
+      "department": "教育處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "環境管理",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日下午14時30分，造成臺9線交通嚴重堵塞。原住民族行政處即時協調公路局南區分局、警消單位共同處理。目前現場秩序已初步恢復。",
+      "department": "臺東縣環境保護局",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "稅務減免",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日下午14時30分，造成臺9線交通嚴重堵塞。原住民族行政處即時協調公路局南區分局、警消單位共同處理。目前現場秩序已初步恢復。",
+      "department": "稅務局",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    },
+    {
+      "category": "民生基礎設施災害損失情形",
+      "content": "【重大連環車禍】重大連環車禍發生於2023年5月7日下午14時30分，造成臺9線交通嚴重堵塞。原住民族行政處即時協調公路局南區分局、警消單位共同處理。目前現場秩序已初步恢復。",
+      "department": "台灣電力股份有限公司臺東區營業處",
+      "timestamp": "2026-01-22 13:42:55",
+      "_source": {
+        "label": "[來源:本地檔案 AI生成]",
+        "fetchTime": "2026-02-05T04:34:59.221Z",
+        "endpoint": "mock-site/disaster-data.json (本地檔案)"
+      }
+    }
+  ],
+  "source": "mock",
+  "audit": {
+    "reportTimestamp": "2026-02-05T04:34:59.221Z",
+    "dataCutoffTime": {
+      "rainfall": "2026-02-05T12:20:00+08:00",
+      "wind": "2026-02-05T12:00:00+08:00",
+      "disasters": "2026-01-22 13:42:55"
+    },
+    "dataSources": {
+      "rainfall": {
+        "type": "auto",
+        "method": "API",
+        "source": "CWA OpenData API",
+        "endpoint": "O-A0002-001",
+        "apiVersion": "v1",
+        "description": "中央氣象署自動雨量站",
+        "responsible": "中央氣象署",
+        "confirmedBy": "System (Auto-fetch)",
+        "confirmedAt": "2026-02-05T04:34:59.221Z"
+      },
+      "wind": {
+        "type": "auto",
+        "method": "API",
+        "source": "CWA OpenData API",
+        "endpoint": "O-A0001-001",
+        "apiVersion": "v1",
+        "description": "中央氣象署自動氣象站",
+        "responsible": "中央氣象署",
+        "confirmedBy": "System (Auto-fetch)",
+        "confirmedAt": "2026-02-05T04:34:59.221Z"
+      },
+      "disasters": {
+        "type": "auto",
+        "method": "本地檔案讀取",
+        "source": "Local File",
+        "endpoint": "mock-site/disaster-data.json",
+        "aiGenerated": true,
+        "aiModel": "Ollama gemma4:12b",
+        "description": "本地檔案 (AI 生成)",
+        "responsible": "臺東縣消防局 (測試)",
+        "confirmedBy": "Pending Review",
+        "confirmedAt": null
+      }
+    },
+    "aiVersion": "1.0.0",
+    "humanModifications": []
+  }
+}

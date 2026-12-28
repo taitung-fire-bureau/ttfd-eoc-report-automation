@@ -1,0 +1,714 @@
+# Agent Rules Library
+# 來源：語音轉文字校正對照表 + 既有領域詞彙
+# 用途：Format Gate / A3 異常審計 / Agent B 語氣合規 共用
+
+version: "2026-08-29"
+
+# 禁用詞 schema（三欄結構）：
+#   term:     錯誤樣態（必填，命中此字串即觸發）
+#   correct:  正確寫法（建議改寫方向）
+#   trigger:  觸發條件（用於哪種上下文時應視為違規）
+#   reason:   違規原因
+#   severity: P1（重大）/ P2（一般）/ P3（提醒）
+#   category: speculation / quantifier / magnitude / temporal / judgment
+
+# ── 白名單：正式名稱 ──────────────────────────────────────────────
+
+typhoons:
+  - 山陀兒
+  - 凱米
+  - 康芮
+  - 杜蘇芮
+  - 蘇拉
+  - 海葵
+  - 小犬
+  - 鳳凰
+  - 瑪娃
+  - 天兔
+  - 樺加沙
+  - 丹娜絲
+  - 楊柳
+  - 尼莎
+  - 海棠
+  - 龍王
+  - 泰利
+  - 杜鵑
+  - 梅姬
+  - 莫蘭蒂
+  - 馬勒卡
+  - 梅花
+  - 南瑪都
+  - 蘭寧
+
+townships:
+  - 臺東市
+  - 成功鎮
+  - 關山鎮
+  - 卑南鄉
+  - 鹿野鄉
+  - 池上鄉
+  - 綠島鄉
+  - 蘭嶼鄉
+  - 延平鄉
+  - 海端鄉
+  - 達仁鄉
+  - 金峰鄉
+  - 長濱鄉
+  - 東河鄉
+  - 大武鄉
+  - 太麻里鄉
+
+disaster_types:
+  - 路樹倒塌
+  - 積淹水
+  - 土石流
+  - 大規模崩塌
+  - 邊坡坍方
+  - 道路中斷
+  - 橋樑損壞
+  - 水利設施
+  - 電力中斷
+  - 停水
+  - 通訊中斷
+  - 建物毀損
+  - 廣告招牌掉落
+  - 鐵皮屋頂損壞
+  - 山域事故
+  - 溺水
+  - 創傷
+  - 急病
+  - 載傷就醫
+  - 預防性撤離
+  - 緊急安置
+  - 孤島地區
+  - 交通管制
+  - 封橋
+  - 封路
+  - 客運停駛
+  - 臺鐵停駛
+  - 班機停飛
+  - 船班停航
+
+agencies:
+  - 消防局
+  - 警察局
+  - 衛生局
+  - 建設處
+  - 農業處
+  - 社會處
+  - 水利局
+  - 環保局
+  - 教育局
+  - 海巡署
+  - 國軍
+  - 紅十字會
+  - 臺東分署
+  - 自來水公司
+  - 台電
+  - 急救責任醫院
+  - 消防分隊
+  - 派出所
+  - 衛生所
+
+alert_terms:
+  - 土石流警戒
+  - 大規模崩塌警戒
+  - 紅色警戒
+  - 黃色警戒
+  - 橙色警戒
+  - 海上颱風警報
+  - 陸上颱風警報
+  - 豪雨特報
+  - 超大豪雨
+  - 強風特報
+  - 一級開設
+  - 二級開設
+  - 三級開設
+  - 超前部署
+  - 預防性撤離
+  - 緊急疏散
+  - 警戒區
+  - 管制區
+
+action_terms:
+  - 成立
+  - 開設
+  - 撤離
+  - 疏散
+  - 安置
+  - 收容
+  - 封閉
+  - 管制
+  - 搶修
+  - 搶通
+  - 搶險
+  - 救災
+  - 救援
+  - 出勤
+  - 待命
+  - 整備
+  - 監控
+  - 通報
+  - 傳遞
+  - 發布
+  - 公告
+  - 解除
+  - 恢復
+  - 統計
+  - 彙整
+  - 追蹤
+  - 巡查
+  - 巡視
+  - 勘查
+  - 評估
+
+# ── 禁用詞：三欄結構（term / correct / trigger）────
+
+forbidden_terms:
+  # ── 推測性用詞（speculation）──
+  - term: "據說"
+    correct: "依〔來源〕指出 / 經〔單位〕確認"
+    trigger: "用於陳述事實時"
+    reason: "推測性用詞，需以來源佐證"
+    severity: "P2"
+    category: "speculation"
+  - term: "聽說"
+    correct: "依〔來源〕指出"
+    trigger: "用於陳述事實時"
+    reason: "推測性用詞"
+    severity: "P2"
+    category: "speculation"
+  - term: "好像"
+    correct: "經〔來源〕初步研判為"
+    trigger: "用於描述災情或現場狀況時"
+    reason: "推測性用詞"
+    severity: "P2"
+    category: "speculation"
+  - term: "應該是"
+    correct: "經〔單位〕研判為"
+    trigger: "用於描述原因或歸因時"
+    reason: "推測性用詞"
+    severity: "P2"
+    category: "speculation"
+  - term: "據悉"
+    correct: "依〔來源〕指出"
+    trigger: "用於陳述事實時"
+    reason: "未具名來源，需明確標註單位"
+    severity: "P2"
+    category: "speculation"
+  - term: "據傳"
+    correct: "依〔來源〕指出"
+    trigger: "任何上下文"
+    reason: "傳聞性用詞，正式公文禁用"
+    severity: "P2"
+    category: "speculation"
+  - term: "傳聞"
+    correct: "依〔來源〕指出"
+    trigger: "任何上下文"
+    reason: "未經查證的傳聞，正式公文禁用"
+    severity: "P2"
+    category: "speculation"
+  - term: "似乎"
+    correct: "經〔來源〕初步研判"
+    trigger: "用於描述現況時"
+    reason: "推測性用詞"
+    severity: "P2"
+    category: "speculation"
+  - term: "彷彿"
+    correct: "依現場觀察"
+    trigger: "用於描述現況時"
+    reason: "比喻性、不精確"
+    severity: "P3"
+    category: "speculation"
+  - term: "看似"
+    correct: "經〔來源〕初步研判為"
+    trigger: "用於描述災情類型或範圍時"
+    reason: "推測性用詞"
+    severity: "P2"
+    category: "speculation"
+  - term: "謠傳"
+    correct: "依〔具名來源〕指出"
+    trigger: "任何上下文"
+    reason: "謠言性用詞，正式公文嚴格禁用"
+    severity: "P1"
+    category: "speculation"
+  - term: "風聞"
+    correct: "依〔具名來源〕指出"
+    trigger: "任何上下文"
+    reason: "未經查證的傳聞，正式公文禁用"
+    severity: "P2"
+    category: "speculation"
+  - term: "據稱"
+    correct: "依〔具名來源〕指出"
+    trigger: "陳述事實或數字時"
+    reason: "未具名來源，正式公文禁用"
+    severity: "P2"
+    category: "speculation"
+  - term: "外傳"
+    correct: "依〔具名來源〕指出"
+    trigger: "任何上下文"
+    reason: "未具名來源、易與謠言混淆"
+    severity: "P2"
+    category: "speculation"
+
+  # ── 不精確用語（quantifier）──
+  - term: "大概"
+    correct: "約〔具體數字〕"
+    trigger: "用於量級陳述時"
+    reason: "不精確用語"
+    severity: "P2"
+    category: "quantifier"
+  - term: "差不多"
+    correct: "約〔具體數字〕"
+    trigger: "用於量級陳述時"
+    reason: "不精確用語"
+    severity: "P2"
+    category: "quantifier"
+  - term: "大約"
+    correct: "約〔具體數字〕（保留約字但需具體值）"
+    trigger: "前後未接具體數字時"
+    reason: "需配合具體數字使用"
+    severity: "P3"
+    category: "quantifier"
+  - term: "約略"
+    correct: "約〔具體數字〕"
+    trigger: "用於量級陳述時"
+    reason: "不精確用語"
+    severity: "P2"
+    category: "quantifier"
+  - term: "一些"
+    correct: "〔具體數字〕件 / 處 / 戶"
+    trigger: "用於災情、傷亡、戶數陳述時"
+    reason: "量級不明"
+    severity: "P2"
+    category: "quantifier"
+  - term: "若干"
+    correct: "〔具體數字〕件 / 處 / 戶"
+    trigger: "用於災情、傷亡、戶數陳述時"
+    reason: "量級不明"
+    severity: "P2"
+    category: "quantifier"
+  - term: "為數不少"
+    correct: "〔具體數字〕件 / 處 / 戶"
+    trigger: "用於量級陳述時"
+    reason: "量級不明且帶主觀判斷"
+    severity: "P2"
+    category: "quantifier"
+  - term: "為數眾多"
+    correct: "〔具體數字〕件 / 處 / 戶"
+    trigger: "用於量級陳述時"
+    reason: "量級不明且帶主觀判斷"
+    severity: "P2"
+    category: "quantifier"
+  - term: "為數可觀"
+    correct: "〔具體數字〕件 / 處 / 戶"
+    trigger: "用於量級陳述時"
+    reason: "量級不明且帶主觀誇飾"
+    severity: "P2"
+    category: "quantifier"
+  - term: "不勝枚舉"
+    correct: "〔具體數字〕件（如逾 N 件，註明已列示前 N 項）"
+    trigger: "用於量級陳述時"
+    reason: "規避具體數字"
+    severity: "P2"
+    category: "quantifier"
+  - term: "寥寥可數"
+    correct: "〔具體數字〕件（如僅 N 件）"
+    trigger: "用於量級陳述時"
+    reason: "量級不明且帶主觀判斷"
+    severity: "P2"
+    category: "quantifier"
+  - term: "屈指可數"
+    correct: "〔具體數字〕件（如僅 N 件）"
+    trigger: "用於量級陳述時"
+    reason: "量級不明且帶主觀判斷"
+    severity: "P2"
+    category: "quantifier"
+
+  # ── 規模不明（magnitude）──
+  - term: "可能嚴重"
+    correct: "〔具體傷亡/影響數〕"
+    trigger: "用於描述影響規模時"
+    reason: "語意不明確，應具體描述規模"
+    severity: "P2"
+    category: "magnitude"
+  - term: "慘重"
+    correct: "〔具體損失金額或人數〕"
+    trigger: "用於描述損失時"
+    reason: "情緒性用詞，需具體數字"
+    severity: "P2"
+    category: "magnitude"
+  - term: "不堪設想"
+    correct: "可能造成〔具體後果〕"
+    trigger: "任何上下文"
+    reason: "情緒性誇飾，正式公文禁用"
+    severity: "P2"
+    category: "magnitude"
+  - term: "難以估計"
+    correct: "目前統計尚未完成，預估〔時間〕完成"
+    trigger: "用於規避具體數字時"
+    reason: "規避責任，需註明預估完成時間"
+    severity: "P2"
+    category: "magnitude"
+  - term: "不容小覷"
+    correct: "影響〔具體範圍/人數〕"
+    trigger: "任何上下文"
+    reason: "情緒性用詞，需具體數據"
+    severity: "P3"
+    category: "magnitude"
+  - term: "重大損失"
+    correct: "損失〔具體金額〕"
+    trigger: "未接具體金額時"
+    reason: "需配合具體金額"
+    severity: "P3"
+    category: "magnitude"
+  - term: "極為嚴重"
+    correct: "影響〔具體範圍/人數/金額〕"
+    trigger: "任何上下文"
+    reason: "情緒性誇飾，需具體數據"
+    severity: "P2"
+    category: "magnitude"
+  - term: "史無前例"
+    correct: "於〔時間區間〕內為單次最大規模事件（附比較依據）"
+    trigger: "未接歷史比較依據時"
+    reason: "誇飾用詞，需可比資料"
+    severity: "P2"
+    category: "magnitude"
+  - term: "破紀錄"
+    correct: "創〔時間區間〕內單次新高（附數據來源）"
+    trigger: "未接具體數據與比較基準時"
+    reason: "需數據佐證避免主觀誇飾"
+    severity: "P2"
+    category: "magnitude"
+  - term: "災情頻傳"
+    correct: "已通報災情〔具體件數〕，主要集中於〔具體鄉鎮〕"
+    trigger: "用於描述整體災情強度時"
+    reason: "情緒化、量級不明"
+    severity: "P2"
+    category: "magnitude"
+
+  # ── 時間不精確（temporal）──
+  - term: "一陣子"
+    correct: "〔具體時間區間〕"
+    trigger: "用於描述持續時間時"
+    reason: "時間不精確"
+    severity: "P3"
+    category: "temporal"
+  - term: "一段時間"
+    correct: "〔具體時間區間〕"
+    trigger: "用於描述持續時間時"
+    reason: "時間不精確"
+    severity: "P3"
+    category: "temporal"
+  - term: "不久前"
+    correct: "〔具體時間 HH:MM〕"
+    trigger: "用於指涉時間點時"
+    reason: "時間不精確"
+    severity: "P2"
+    category: "temporal"
+  - term: "屆時"
+    correct: "〔具體時間 YYYY/MM/DD HH:MM〕"
+    trigger: "用於指涉未來時間點時"
+    reason: "未指明具體時間，影響後續行動排程"
+    severity: "P2"
+    category: "temporal"
+  - term: "旋即"
+    correct: "於〔具體時間 HH:MM〕後立即"
+    trigger: "用於描述時序關係時"
+    reason: "古文用詞、時間不精確"
+    severity: "P3"
+    category: "temporal"
+  - term: "稍頃"
+    correct: "於〔具體時間 HH:MM〕"
+    trigger: "用於指涉時間點時"
+    reason: "古文用詞、時間不精確"
+    severity: "P3"
+    category: "temporal"
+  - term: "近日"
+    correct: "於〔具體日期 YYYY/MM/DD 起算〕"
+    trigger: "用於指涉時間區間時"
+    reason: "時間區間不精確"
+    severity: "P3"
+    category: "temporal"
+
+  # ── 判斷性語氣（judgment）──
+  - term: "應該會"
+    correct: "預估〔具體事件〕"
+    trigger: "用於預測未來時"
+    reason: "判斷不夠堅定，需具體預測"
+    severity: "P3"
+    category: "judgment"
+  - term: "大致上"
+    correct: "整體而言（或刪除）"
+    trigger: "任何上下文"
+    reason: "規避具體陳述"
+    severity: "P3"
+    category: "judgment"
+  - term: "預料"
+    correct: "預估 / 預測 + 來源"
+    trigger: "用於陳述預測時"
+    reason: "主觀判斷，需來源佐證"
+    severity: "P3"
+    category: "judgment"
+  - term: "想必"
+    correct: "預估〔具體事件〕（附依據）"
+    trigger: "用於預判未來或推測對方狀況時"
+    reason: "主觀推測語氣，正式公文禁用"
+    severity: "P2"
+    category: "judgment"
+  - term: "勢必"
+    correct: "預估將〔具體事件〕（附依據）"
+    trigger: "用於斷言未來時"
+    reason: "預設結果語氣，正式公文禁用"
+    severity: "P2"
+    category: "judgment"
+  - term: "顯然"
+    correct: "依〔資料 / 統計〕顯示"
+    trigger: "用於陳述結論時"
+    reason: "主觀斷言，需具體依據"
+    severity: "P3"
+    category: "judgment"
+  - term: "毋庸置疑"
+    correct: "依〔證據〕確認"
+    trigger: "任何上下文"
+    reason: "絕對性語氣，正式公文禁用"
+    severity: "P2"
+    category: "judgment"
+
+# ── 常見語音轉文字錯誤對照（自動修正）───────────────────────────
+
+stt_corrections:
+  # 颱風名稱
+  - { wrong: "三陀兒", correct: "山陀兒", category: "typhoon" }
+  - { wrong: "卡蜜", correct: "凱米", category: "typhoon" }
+  - { wrong: "康瑞", correct: "康芮", category: "typhoon" }
+  - { wrong: "渡蘇芮", correct: "杜蘇芮", category: "typhoon" }
+  - { wrong: "書拉", correct: "蘇拉", category: "typhoon" }
+  - { wrong: "黑葵", correct: "海葵", category: "typhoon" }
+  - { wrong: "肖犬", correct: "小犬", category: "typhoon" }
+  - { wrong: "煌鳳", correct: "鳳凰", category: "typhoon" }
+  # 鄉鎮市
+  - { wrong: "北南", correct: "卑南", category: "township" }
+  - { wrong: "金烽", correct: "金峰", category: "township" }
+  - { wrong: "太瑪莉", correct: "太麻里", category: "township" }
+  - { wrong: "大母", correct: "大武", category: "township" }
+  - { wrong: "遲上", correct: "池上", category: "township" }
+  - { wrong: "常彬", correct: "長濱", category: "township" }
+  - { wrong: "冬河", correct: "東河", category: "township" }
+  - { wrong: "程工", correct: "成功", category: "township" }
+  - { wrong: "觀山", correct: "關山", category: "township" }
+  - { wrong: "路野", correct: "鹿野", category: "township" }
+  - { wrong: "藍嶼", correct: "蘭嶼", category: "township" }
+  - { wrong: "錄到", correct: "綠島", category: "township" }
+  - { wrong: "嗨端", correct: "海端", category: "township" }
+  - { wrong: "答人", correct: "達仁", category: "township" }
+  - { wrong: "言平", correct: "延平", category: "township" }
+  # 災情類型
+  - { wrong: "兔子流", correct: "土石流", category: "disaster" }
+  - { wrong: "徒石流", correct: "土石流", category: "disaster" }
+  - { wrong: "淹醉", correct: "淹水", category: "disaster" }
+  - { wrong: "止水", correct: "積水", category: "disaster" }
+  # 動作詞
+  - { wrong: "車力", correct: "撤離", category: "action" }
+  - { wrong: "隔離", correct: "撤離", category: "action", note: "視上下文，醫療隔離除外" }
+  - { wrong: "書散", correct: "疏散", category: "action" }
+  - { wrong: "瘋狂", correct: "封閉", category: "action" }
+  - { wrong: "槍修", correct: "搶修", category: "action" }
+
+# ── 格式規則（第一道固定規則；讀取者 backend/services/format_rules.py）────────
+#
+# 缺本區段時，format_rules.py 會逐鍵回退到內建預設（＝階段 4 之前的行為），
+# 不會退化成「都不檢查」。blocking=false 的規則只警告、不擋流程。
+
+format_rules:
+  required_fields:
+    - evidence_id
+    - source_type
+    - observation_time
+    - content_summary
+
+  # 空值政策：明確寫出每種「空」算不算沒填（原本靠 `not value`，會把 0 誤判成缺漏）
+  null_policy:
+    none_is_missing: true
+    empty_string_is_missing: true
+    whitespace_only_is_missing: true
+    zero_is_missing: false
+    false_is_missing: false
+    empty_collection_is_missing: true
+
+  field_types:
+    evidence_id: str
+    source_type: str
+    observation_time: str
+    collection_time: str
+    content_summary: str
+    sha256_hash: str
+    source_path: str
+
+  enums:
+    source_type: [CWA_API, Fire_Dept_Scraper, Diff_Log]
+
+  datetime:
+    fields: [observation_time]
+    # 災情文字（Fire_Dept_Scraper）超過此時限改列時效待確認，允許產稿。
+    # 氣象資料、無法解析的日期與超出範圍的未來時間仍維持阻擋。
+    window_hours: 24
+    formats:
+      - "%Y-%m-%dT%H:%M:%S"
+      - "%Y-%m-%dT%H:%M:%S%z"
+      - "%Y-%m-%dT%H:%M:%S.%f"
+      - "%Y-%m-%dT%H:%M:%S.%f%z"
+      - "%Y-%m-%d %H:%M:%S"
+      - "%Y-%m-%d %H:%M:%S%z"
+
+  # 已知錯誤單位（非阻擋，只標記）
+  # 出處：docs/golden_sample/04_人工錯誤分析.md 5「UNIT 雨量單位標成釐米」
+  units:
+    - { wrong: "釐米", correct: "毫米", measure: rainfall }
+    - { wrong: "公釐/時", correct: "毫米/小時", measure: rainfall }
+
+  # 已知範本錯字（非阻擋，只標記）— R-TEMPLATE-TYPO
+  # 出處：04_人工錯誤分析.md 5；「支援縣市害」241 份中 210 份、「人名傷亡」154 份
+  # 註：臺/台 正規化未納入預設——「台東」在既有文字中極為普遍，開啟會讓每份報告都噴警告；
+  #     要啟用時在此加一列 { wrong: "台東", correct: "臺東" } 即可，程式面已支援。
+  template_phrases:
+    - { wrong: "支援縣市害", correct: "支援縣市災害" }
+    - { wrong: "人名傷亡", correct: "人員傷亡" }
+
+  # 阻擋力：true = 進 format_gate_failures 並擋下；false = 只進 format_gate_warnings
+  blocking:
+    FMT-EMPTY-INPUT: true
+    FMT-REQUIRED: true
+    FMT-NULL: true
+    FMT-TYPE: true
+    FMT-ENUM: true
+    FMT-DATETIME: true
+    FMT-SCHEMA: true
+    FMT-FORBIDDEN: true
+    FMT-UNIT: false
+    FMT-TEMPLATE: false
+
+# ── 邏輯自洽規則 ─────────────────────────────────────────────────
+
+logic_constraints:
+  # check: 對應 backend/services/logic_checks.py 的 CHECK_REGISTRY 函式名
+  # params: 傳給該函式的參數（省略則用函式內建預設）
+  # code:   產生的事件碼（省略＝E013）
+  #
+  # ⚠ LC001／LC002／LC005 所需的基準資料本系統目前沒有（受影響人數、行政區人口、
+  #   CWA/TTFD 成對數值），故 check: not_supported —— 一律回 skip 並記錄理由，
+  #   不假裝有在檢查。基準資料補齊後把 check 換掉即可生效。
+
+  - id: LC001
+    name: "傷亡數字不可超過受影響人數"
+    severity: P1
+    check: not_supported
+    params:
+      reason: "需要「受影響人數」基準欄位，系統目前無此資料來源"
+
+  - id: LC002
+    name: "撤離人數不可超過行政區總人口"
+    severity: P1
+    check: not_supported
+    params:
+      reason: "需要行政區總人口基準表，系統目前未匯入"
+
+  - id: LC003
+    name: "雨量時距單調性（10min/1hr/3hr/24hr 不可互相矛盾）"
+    severity: P2
+    check: rainfall_window_monotonic
+    params:
+      ladder: [rainfall_10min, rainfall_1hr, rainfall_3hr, rainfall_24hr]
+      tolerance: 0.0
+
+  - id: LC004
+    name: "開設級別順序一致（一級 > 二級 > 三級）"
+    severity: P2
+    check: response_level_order
+
+  - id: LC005
+    name: "CWA 與 TTFD 同欄位差距 > 閾值需標記"
+    severity: P1
+    check: not_supported
+    params:
+      reason: "需要 CWA 與 TTFD 同測站同欄位的成對數值，正式路徑未成對取得"
+
+  - id: LC006
+    name: "數值欄位不得為負"
+    severity: P2
+    check: non_negative
+
+  - id: LC007
+    name: "合計欄必須等於分項加總"
+    severity: P2
+    check: table_sum
+
+  - id: LC008
+    name: "關鍵欄位缺漏"
+    severity: P3          # 真實看板資料本就稀疏，標記即可，擋下會讓產報停擺
+    check: required_row_fields
+
+  - id: LC009
+    name: "已知範本／單位用語錯誤"
+    severity: P3
+    check: template_terms
+    code: E014
+
+  - id: LC010
+    name: "累計值不得小於本期實際值"
+    severity: P2
+    check: row_field_order
+
+# ── 來源一致性門檻 ────────────────────────────────────────────────
+
+source_consistency:
+  rainfall_diff_mm_per_hr: 30
+  wind_speed_diff_ms: 5
+  casualty_count_diff: 0   # 零容忍
+
+# ── 數值來源檢核（第五道檢查，階段 5 / DEVLOG-061）────────────────
+#
+# 草稿裡的每個數字都要說得出從哪裡來。這一段定義「哪些數字**不算**業務數值」——
+# 日期、時刻、報次、章節編號、電話、地址、法規門檻等，屬行政或格式用途，
+# 不要求對應到 Evidence。
+#
+# ⚠ 程式端 `backend/services/value_provenance._DEFAULT_RULES` 有一份等值的內建預設；
+#   本區段整段刪掉或讀不到時會逐鍵回退到那份（fail-safe，不是不檢查）。
+#   新增白名單前務必先想清楚：放行一個真正的業務數值，就等於讓它繞過檢核。
+
+value_provenance:
+  # 數值比對容差。0＝必須完全相等。放寬會讓「打錯一位數」也算對得上，非必要不要動。
+  tolerance: 0.0
+
+  # 單報最多往帳本／畫面帶幾筆無來源明細（避免 payload 爆掉；總數另計不受限）
+  max_reported_unsourced: 50
+
+  admin_allowlist:
+    - { category: roc_date,            pattern: '\d{2,4}\s*[/／]\s*\d{1,2}\s*[/／]\s*\d{1,2}' }
+    - { category: iso_date,            pattern: '\d{4}-\d{2}-\d{2}' }
+    - { category: calendar_month_day,  pattern: '\d{1,2}\s*月\s*\d{1,2}\s*日' }
+    - { category: calendar_month_day,  pattern: '\d{1,2}\s*月份' }
+    - { category: clock_time,          pattern: '\d{1,2}\s*[：:]\s*\d{2}' }
+    # 「時」不帶「分」不放行：曾放行「本區累計停電 12 時」的 12（真業務數字）。
+    # composer 唯一會印出裸「N時」處是「(第N報-HH時)」，由下面 report_sequence 涵蓋。
+    - { category: clock_time,          pattern: '\d{1,2}\s*時\s*\d{1,2}\s*分(?:\s*\d{1,2}\s*秒)?' }
+    - { category: report_sequence,     pattern: '第\s*\d+\s*報' }
+    - { category: report_sequence,     pattern: '[-－]\s*\d{1,2}\s*時' }
+    - { category: heading_enumerator,  pattern: '^\s*[（(]?\s*\d+\s*[）)．.、]' }
+    - { category: table_row_index,     pattern: '^\s*\|\s*\d+\s*\|' }
+    - { category: phone,               pattern: '[（(]\s*0\d{1,3}\s*[）)]\s*\d{6,8}' }
+    - { category: phone,               pattern: '0800[-\s]?\d{3}[-\s]?\d{3}' }
+    - { category: phone,               pattern: '09\d{2}[-\s]?\d{3}[-\s]?\d{3}' }
+    # 舊版裸「\d+(鄰|號|樓|巷|弄|段|路|街)」曾放行「1號橋樑中斷」的 1（真業務數字）。
+    # 收緊為必須先出現路名（路/街/道），數字才算地址的一部分。
+    - { category: address,             pattern: '[一-鿿]{1,6}(?:路|街|道)\s*(?:\d+\s*(?:段|巷|弄|鄰)\s*)*\d+\s*號(?:\s*\d+\s*樓)?' }
+    - { category: page_attachment,     pattern: '附件\s*\d+' }
+    - { category: page_attachment,     pattern: '第\s*\d+\s*頁' }
+    # 表格截斷註記：「（僅列前5大測站，其餘3站略）」——N 由測站數推導，非業務數值
+    - { category: truncation_note,     pattern: '僅列前\s*\d+\s*大測站' }
+    - { category: truncation_note,     pattern: '其餘\s*\d+\s*站略' }
+    # 法規門檻：章節開頭寫死的判定標準，不是本報的觀測值。
+    # 舊版「達豪雨標準[^|\n]*」會吞掉整行行尾，放行同一行後面任何捏造數字。
+    # 「達豪雨標準」本身無數字，下面這條已精確覆蓋唯一會出現的門檻數字，不需要萬用字元。
+    - { category: regulatory_threshold, pattern: '\d+\s*小時(?:累積)?(?:雨量)?\s*(?:累積)?達\s*\d+\s*毫米以上' }
+    - { category: version_id,          pattern: 'v\d+(?:\.\d+)*' }

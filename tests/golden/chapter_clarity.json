@@ -1,0 +1,8 @@
+[
+  {"id":"clear_actions","kind":"normal","body":"## 重點處置作為\n消防局已派遣救援人員12人、救護車2輛至太麻里鄉協助撤離。\n環保局已派遣鏟裝車20台清除道路土石，持續作業中。\n"},
+  {"id":"valid_no_data","kind":"normal","body":"## 支援縣市應變處理情形\n無。\n## 出動救災人員及裝備情形\n| 單位 | 人員 | 車輛 |\n| --- | --- | --- |\n| 消防局 | 12 | 未提供 |\n"},
+  {"id":"ordinary_numbers","kind":"normal","body":"## 災情簡要\n死亡14人、失蹤6人、受傷249人。\n## 應變作為\n消防局已派遣人員協助搜救，持續作業中。\n"},
+  {"id":"duplicate_action","kind":"defect","target_lines":[2,3,4],"body":"## 重點處置作為\n消防局已派遣12人至太麻里鄉協助撤離。\n消防局已派遣12人至太麻里鄉協助撤離。\n消防局已派遣12人至太麻里鄉協助撤離。\n"},
+  {"id":"unclear_reference","kind":"defect","target_lines":[2],"body":"## 重點處置作為\n他們已經去那裡處理那個，之後會再處理，相關的部分也是一樣。\n"},
+  {"id":"same_time_contradiction","kind":"defect","target_lines":[2,3],"body":"## 交通狀況\n截至今日12時，台9線100公里處雙向封閉，禁止通行。\n截至今日12時，台9線100公里處雙向正常通行，未實施封閉。\n"}
+]

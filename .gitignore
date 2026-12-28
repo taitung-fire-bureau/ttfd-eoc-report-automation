@@ -1,0 +1,164 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Node.js
+node_modules/
+.next/
+out/
+build/
+.npm/
+
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Environment variables (Sensitive Data)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Editor
+.vscode/
+.idea/
+
+# Project specific - Data Files
+mock-site/disaster-data.json
+mock-site/__pycache__/
+dashboard/audit-history.json
+dashboard/data/audit-history.json
+dashboard/data/users.json
+dashboard/data/action-log.json
+dashboard/data/hitl-sessions.json
+dashboard/data/tickets.json
+dashboard/data/qa_feedback.jsonl
+dashboard/data/report-state.json
+dashboard/debug_wind_log.json
+dashboard/dev-server.*.log
+# backend runtime stores（執行期產生，含決策/稽核紀錄，不入版控）
+data/workflow-runs.json
+data/audit-ledger.json
+data/langgraph.sqlite
+data/eoc.sqlite
+# 階段 7 起稽核帳本改存 sqlite（append-only table），舊 JSON 首次存取自動遷移後
+# 留下 .migrated 備份。兩者都是執行期真實決策紀錄，與上面那幾支同級，不入版控。
+data/audit-ledger.sqlite
+# Gemini 金鑰輪替狀態（內含金鑰池的 SHA-256 摘要，勿入版控）
+data/gemini-key-rotation.sqlite
+data/*.migrated
+# 動旗標／改 schema 前留的資料庫備份（如 eoc.sqlite.bak-20260916-103211）
+data/*.bak-*
+# sqlite WAL/shm 旁檔（執行時自動產生，勿入版控）
+data/*.sqlite-wal
+data/*.sqlite-shm
+# EMIC 開放資料快照（原始檔不入版控，只留說明 README）
+data/emic_opendata/*
+
+# 階段 8 證據輸出的原始 log（pytest junit XML / jest JSON / DB 快照等）。
+# 檔案本身不進版控——可能含真實災情資料且體積大；路徑、大小與 SHA-256 由
+# docs/evidence/latest/raw_logs.csv 保存，複驗者拿指紋比對即可。
+data/evidence_raw/
+
+# 階段 10 平行演練的工作目錄：凍結的看板輸入、人工組交回的報告與紀錄表、
+# 封存的 AI 版產物。**一律不進版控**——裡面有真實災情原文與作業人員姓名。
+# 進版控的只有去識別化之後的 docs/evidence/parallel_validation/<run_id>/。
+data/validation_drills/
+!data/emic_opendata/README.md
+snapshots/
+output/
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+~$*
+
+# 個人 study/說明 HTML（互動式技術說明，僅供自己看，不入版控）
+docs/architecture/A2_SSL_*.html
+
+# Sensitive - 歷年處置報告（實際災情資料，未經去識別化，嚴禁版控）
+歷年處置報告/
+recently year report/
+# 註：歷年處置報告/ 本來就 ignored，這裡再點名 _extracted/ 確保萬一目錄結構改變仍然安全
+歷年處置報告/_extracted/
+# 依颱風事件重新分組的版本（同樣是未去識別化的實際災情資料，嚴禁版控）
+歷年處置報告_依事件/
+# 回溯產報由真實歷史報告衍生的中介快照（含真實案件編號等，比照歷史報告嚴禁版控）
+tests/fixtures/backtest/山陀兒/
+# 人工錯誤分析的原始輸出（含報告原文引用、承辦人姓名等，比照歷史報告嚴禁版控；
+# 去識別化後的結論寫在 docs/golden_sample/04_人工錯誤分析.md）
+docs/golden_sample/_manual_errors_local.json
+docs/golden_sample/_inventory_before226.json.bak
+# 掃描專卷 OCR 轉錄（含傳真號碼、案件明細等未去識別化公文內容）
+docs/golden_sample/_ocr_probe.json
+docs/golden_sample/_ocr_volumes.jsonl
+docs/golden_sample/_ocr_volumes_clean.jsonl
+docs/golden_sample/_ocr_volumes_progress.json
+docs/golden_sample/_ocr_recovered.jsonl
+# 內嵌掃描原圖的品質對照檔（等同散布原始公文影像）
+docs/golden_sample/OCR品質對照_人工檢視.html
+
+# 內部會議資料（不入版控）
+docs/meetings/
+records/
+
+# 教育訓練 QA 機器人（DEVLOG-034）：原始簡報 13MB + Gemini 轉寫快取不入版控；
+# 知識庫 qa_kb.json 為衍生產物（含 384 維向量、檔案大），由 qa_ingest.py 重建
+QA RAG/
+backend/data/qa_kb.json
+# 重建 KB 前的備份（`.bak-<時間戳>`）也是衍生產物，且含 384 維向量，不進版控
+backend/data/qa_kb.json.bak-*
+# 例外：WP-B 產出的知識庫筆記要進版控（2026-09-19 裁示：vault 可審、可 diff、
+# 密碼一律遮蔽、姓名一律〔承辦人〕，由 backend/scripts/qa_vault_check.py 的 R5 把關）。
+# 必須連父目錄一起 unignore，否則 git 根本不會走進被忽略的目錄。
+!QA RAG/
+QA RAG/*
+!QA RAG/vault/
+!QA RAG/vault/**
+
+# E2E 截圖產物（不入版控）
+tests/e2e/_artifacts/
+
+# coverage 產物（不入版控）
+.coverage
+coverage.xml
+htmlcov/
+
+# Word/Office 暫存鎖定檔
+~$*
+
+# 災情看板 DB 匯出（含真實災情/單位電話個資，衍生自外部 MySQL 匯出，嚴禁版控）— 2026-06-19
+backend/data/board_export/*
+!backend/data/board_export/README.md
+
+# DB 驅動回溯產報的中介 state JSON（含真實災情，衍生物，由 board_replay_generate.py 重產）
+tests/fixtures/board_replay/
+
+# 帳號檔（含 bcrypt 密碼雜湊）——原先誤入版控，2026-08-20 解除追蹤；
+# 檔案保留在本機，各環境自行維護。注意：既往 commit 內的舊版本仍在歷史中。
+# （規則已存在於上方第 40 行，此處僅記錄解除追蹤的時點與原因）
+
+# 原子寫入殘留的暫存檔（audit-ledger 等）— 2026-08-20
+data/*.tmp
+# EMIC authenticated exports and immutable import records stay local.
+data/emic_a3a_imports/
+
+# 一次性冒煙測試截圖（非測試資產）— 2026-08-20
+a5-fallback-banner-smoke.png
+
+# 個人蒐集資料夾／對外報送壓縮檔（非專案產物）— 2026-08-20
+AI趨勢文件/
+成果展資料夾/
+A41140005303.zip

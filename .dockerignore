@@ -1,0 +1,25 @@
+# build / 快取 / 虛擬環境（映像內會重建）
+.git
+.github
+**/node_modules
+dashboard/.next
+.venv
+venv
+**/__pycache__
+*.pyc
+
+# 執行期資料（以 volume 掛載，不入映像）
+dashboard/data/*.json
+data/*.sqlite
+*.sqlite
+tests/e2e/_artifacts
+.coverage
+
+# 敏感資料（嚴禁進映像）
+歷年處置報告
+recently year report
+
+# 非執行所需（縮小映像）
+tests
+docs
+*.md

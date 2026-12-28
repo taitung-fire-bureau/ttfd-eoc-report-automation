@@ -1,0 +1,31 @@
+name: eoc-quick
+services:
+  app:
+    image: ${EOC_IMAGE:?Set EOC_IMAGE to the tested release tag}
+    env_file:
+      - path: ./runtime.env
+        format: raw
+    environment:
+      PUBLIC_ORIGIN: https://<內網IP>
+      COOKIE_SECURE: 'true'
+    ports:
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - ./state/dashboard:/app/dashboard/data
+      - ./state/backend:/app/data
+      - ./state/reports:/app/歷年處置報告_依事件
+      # 對內 HTTPS 憑證（install-release.sh 產生；nginx 以此驗證上游）
+      - ./tls/upstream:/app/tls:ro
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m,uid=1000,gid=1000,mode=1770
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 3g
+    cpus: 2.5
+    pids_limit: 256
+    init: true
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: '10m', max-file: '3'}

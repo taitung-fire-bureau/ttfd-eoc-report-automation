@@ -1,0 +1,53 @@
+{
+  "_meta": {
+    "purpose": "跨語言共用常數（Python backend + JS dashboard 兩端讀同份檔，避免 drift）",
+    "owner": "B6 ticket 系統 / SLA",
+    "modified_2026-05-16": "從 ticket_store.py + ticketStore.js + tickets.js 三處抽出，audit §3.4"
+  },
+  "ticket": {
+    "sla_hours": {
+      "P1": 2.0,
+      "P2": 8.0,
+      "P3": 48.0,
+      "P4": 168.0
+    },
+    "status_flow": {
+      "stages": ["open", "in_progress", "fixed", "verified", "closed"],
+      "rules": {
+        "open": {
+          "assign": "in_progress",
+          "refetch": "in_progress",
+          "correct": "in_progress"
+        },
+        "in_progress": {
+          "refetch": "in_progress",
+          "correct": "fixed",
+          "verify": "verified"
+        },
+        "fixed": {
+          "verify": "verified"
+        },
+        "verified": {
+          "release_gate": "closed"
+        }
+      }
+    },
+    "fix_action_types": [
+      "assign",
+      "refetch",
+      "correct",
+      "verify",
+      "release_gate",
+      "comment"
+    ],
+    "sources": [
+      "hard_gate",
+      "a6_reject",
+      "a6_changes_requested",
+      "a6_modify",
+      "agent_b_redo",
+      "manual"
+    ],
+    "severities": ["P1", "P2", "P3", "P4"]
+  }
+}

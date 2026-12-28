@@ -1,0 +1,21 @@
+[
+  {"id":"known_example","text":"9/16停水176戶；9/17停水12,000戶。曾經停水12,176戶。","expected":"arithmetic_equal"},
+  {"id":"different_event_numbers","text":"6/1停水35戶；6/2停水65戶。曾經停水100戶。","expected":"arithmetic_equal"},
+  {"id":"zero_is_explicit","text":"6/1停水0戶；6/2停水20戶。曾經停水20戶。","expected":"arithmetic_equal"},
+  {"id":"unequal_sum_not_factual_verdict","text":"6/1停水100戶；6/2停水200戶。曾經停水250戶。","expected":"arithmetic_different"},
+  {"id":"repeat_customers","text":"6/1停水100戶；6/2停水200戶。曾經停水300戶，含重複停水用戶。","expected":"arithmetic_equal"},
+  {"id":"same_day_different_padding","text":"06/01停水100戶；6/1停水200戶。曾經停水300戶。","expected":"undetermined"},
+  {"id":"invalid_date","text":"2/30停水100戶；3/1停水200戶。曾經停水300戶。","expected":"undetermined"},
+  {"id":"household_occurrences","text":"6/1停水100戶次；6/2停水200戶次。曾經停水300戶次。","expected":"undetermined"},
+  {"id":"stations_not_households","text":"6/1停水100座；6/2停水200座。曾經停水300座。","expected":"undetermined"},
+  {"id":"chinese_dates_not_supported","text":"6月1日停水100戶；6月2日停水200戶。曾經停水300戶。","expected":"undetermined"},
+  {"id":"relative_dates_not_supported","text":"昨日停水100戶；今日停水200戶。曾經停水300戶。","expected":"undetermined"},
+  {"id":"chinese_numbers_not_supported","text":"6/1停水一百戶；6/2停水二百戶。曾經停水三百戶。","expected":"undetermined"},
+  {"id":"multiple_cumulative_scopes","text":"6/1停水100戶；6/2停水200戶。甲區曾經停水100戶，乙區曾經停水200戶。","expected":"undetermined"},
+  {"id":"missing_daily","text":"截至今日曾經停水300戶。","expected":"undetermined"},
+  {"id":"malformed_thousands","text":"6/1停水1,,000戶；6/2停水200戶。曾經停水1200戶。","expected":"undetermined"},
+  {"id":"different_month_and_magnitude","text":"11/21停水8,000戶；11/22停水4,500戶。曾經停水12,500戶。","expected":"arithmetic_equal"},
+  {"id":"year_boundary_does_not_prove_chronology","text":"12/31停水10戶；1/1停水20戶。曾經停水30戶。","expected":"arithmetic_equal"},
+  {"id":"decimal_households_not_supported","text":"6/1停水1.5戶；6/2停水2.5戶。曾經停水4戶。","expected":"undetermined"},
+  {"id":"negative_count_not_supported","text":"6/1停水-100戶；6/2停水200戶。曾經停水100戶。","expected":"undetermined"}
+]

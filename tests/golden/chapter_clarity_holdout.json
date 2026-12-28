@@ -1,0 +1,6 @@
+[
+  {"id":"normal_timeline","kind":"normal","body":"## 交通狀況\n上午8時，台11線50公里處因落石封閉。\n上午11時，台11線50公里處完成清除，恢復雙向通行。\n"},
+  {"id":"different_units","kind":"normal","body":"## 重點處置作為\n消防局派遣人員協助清除道路。\n環保局派遣人員協助清除道路。\n"},
+  {"id":"duplicate_shelter","kind":"defect","target_lines":[2,3],"body":"## 撤離及收容情形\n社會處已在鹿野鄉設置收容場所，收容30人。\n社會處已在鹿野鄉設置收容場所，收容30人。\n"},
+  {"id":"water_conflict","kind":"defect","target_lines":[2,3],"body":"## 維生管線\n截至14時，太麻里鄉全部用戶仍停水，尚未恢復供水。\n截至14時，太麻里鄉全部用戶均已恢復供水，沒有停水用戶。\n"}
+]

@@ -1,0 +1,112 @@
+# Python 專案設定（P1）。
+# 註：ruff 設定維持在 ruff.toml（ruff 會優先讀它）；本檔集中 pytest 與 coverage 設定，
+# 取代過去「靠從專案根目錄執行」的隱性慣例。
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ttfd-eoc-report-automation"
+version = "1.0.6"
+description = "災害應變處置報告自動化生成系統（臺東縣消防局）"
+readme = "README.md"
+requires-python = ">=3.11.5"
+license = { text = "MIT" }
+authors = [{ name = "Taitung County Fire Bureau" }]
+# 相依套件唯一來源是 requirements.txt（安裝與第三方元件掃描都讀這份），此處不重複列。
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+include = ["backend*"]
+
+[tool.pytest.ini_options]
+# 測試根目錄；pythonpath=["."] 讓 `import backend.*` 不依賴「從哪個目錄啟動 pytest」
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.mypy]
+# P2：寬鬆起步、漸進採用。先用 ignore_missing_imports 消掉第三方無 stub 的噪音，
+# 不啟用 strict；目的是「讓工具可用 + 抓明顯型別錯誤」。
+# pydantic.mypy 外掛：讓 mypy 看懂 Field() 預設值，消除「欄位皆當必填」的假陽性。
+python_version = "3.11"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+warn_return_any = false
+warn_unused_ignores = false
+exclude = ['(^|/)(tests|docs|\.venv)/']
+
+# ── mypy per-module 校準（P2 收斂 → 2026-05-23 漸進加嚴）──────────
+# 以下殘留為「設計性 / 第三方」假陽性，非真 bug；逐模組關掉對應錯誤碼並註明原因。
+# 真正的型別問題（Optional 預設、dict 標註等）已逐一修正（見 git log P2 收斂）。
+#
+# 2026-05-23：原本三個大 block 把整組錯誤碼套到一串模組上（範圍過寬——
+# 某模組只會冒 assignment，卻連 arg-type/literal-required 也被一起靜音，
+# 將來那裡若出現「真的」arg-type bug 會被吃掉）。改為逐模組「只關它實際會冒的碼」，
+# 縮小靜音範圍；每塊套用後 mypy 仍為 0 issues。各碼成因見下方分類註解。
+
+# TypedDict ↔ dict / EOCState / DStateVector 刻意互通（service 層以 plain dict 操作 state
+# 避開 services→graph 依賴、agent 間傳 EOCState/DStateVector 給 dict-typed API）。
+[[tool.mypy.overrides]]
+module = [
+    "backend.agents.a3_anomaly_auditor",
+    "backend.agents.a5_drafting_specialist",
+]
+disable_error_code = ["assignment"]
+
+[[tool.mypy.overrides]]
+module = ["backend.agents.a4_context_manager"]
+disable_error_code = ["arg-type", "assignment", "literal-required"]
+
+[[tool.mypy.overrides]]
+module = [
+    "backend.agents.a6_human_coordinator",
+    "backend.graph.runtime_hard_gate",
+    "backend.services.workflow_runtime",
+    "backend.services.ticket_store",  # _next_status(dict.get) 取值，執行正確
+]
+disable_error_code = ["arg-type"]
+
+# 回溯/批次產報 script 以 plain dict 建構 state（make_initial_state 回傳 dict）後傳給節點函式
+# （參數型別 EOCState）——同 service 層「dict↔EOCState 刻意互通」設計；僅關 arg-type，範圍最小。
+[[tool.mypy.overrides]]
+module = [
+    "backend.scripts.run_pipeline",
+    "backend.scripts.golden_pipeline_report",
+    "backend.scripts.pipeline_dryrun",
+]
+disable_error_code = ["arg-type"]
+
+# ragas 評分回傳為動態型別（EvaluationResult），index/float 取值執行正確但無靜態型別。
+[[tool.mypy.overrides]]
+module = ["backend.agents.agent_b_scorer"]
+disable_error_code = ["index", "arg-type", "typeddict-unknown-key"]
+
+# EvidenceRecord.to_evidence_metadata() 回傳 dict（結構即 EvidenceMetadata）。
+[[tool.mypy.overrides]]
+module = [
+    "backend.agents.a1_cwa_agent",
+    "backend.agents.a2_fire_dept_scraper",
+]
+disable_error_code = ["return-value"]
+
+# checkpointer 的 `env or 預設` narrowing（Path 參數、.strip()）執行正確。
+[[tool.mypy.overrides]]
+module = ["backend.graph.checkpointer"]
+disable_error_code = ["arg-type", "union-attr"]
+
+[tool.coverage.run]
+source = ["backend"]
+
+[tool.coverage.report]
+show_missing = true
+# 排除常見不需計入的行（防禦性 / 不可達 / debug）
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]

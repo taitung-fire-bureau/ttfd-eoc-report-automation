@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臺東縣災害應變中心 - 災情看板（模擬）</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Microsoft JhengHei', '微軟正黑體', Arial, sans-serif;
+      background: #1a2a3a;
+      color: #e8f4f8;
+      min-height: 100vh;
+    }
+
+    /* ── 頂部警示橫幅 ── */
+    .mock-banner {
+      background: #c0392b;
+      color: #fff;
+      text-align: center;
+      padding: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* ── 標頭 ── */
+    header {
+      background: linear-gradient(135deg, #0d2137 0%, #1a3a5c 100%);
+      border-bottom: 3px solid #e74c3c;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-left h1 {
+      font-size: 22px;
+      font-weight: bold;
+      color: #fff;
+      letter-spacing: 2px;
+    }
+    .header-left .subtitle {
+      font-size: 13px;
+      color: #7fb3d3;
+      margin-top: 4px;
+    }
+    .header-right {
+      text-align: right;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .status-active { background: #e74c3c; color: #fff; }
+    .status-idle   { background: #2ecc71; color: #fff; }
+    #current-time {
+      font-size: 13px;
+      color: #7fb3d3;
+      margin-top: 4px;
+    }
+
+    /* ── 控制列 ── */
+    .control-bar {
+      background: #0d2137;
+      border-bottom: 1px solid #2c4a6a;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .control-bar label {
+      font-size: 13px;
+      color: #7fb3d3;
+    }
+    .control-bar input, .control-bar select {
+      background: #1a3a5c;
+      border: 1px solid #2c4a6a;
+      color: #e8f4f8;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .control-bar input { width: 280px; }
+    .btn {
+      padding: 7px 18px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-generate { background: #e74c3c; color: #fff; }
+    .btn-clear    { background: #7f8c8d; color: #fff; }
+    .btn-copy     { background: #2980b9; color: #fff; }
+
+    /* ── 主內容 ── */
+    main {
+      padding: 20px 24px;
+    }
+    .board-meta {
+      font-size: 12px;
+      color: #7fb3d3;
+      margin-bottom: 16px;
+    }
+
+    /* ── 看板卡片 ── */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: #0d2137;
+      border: 1px solid #2c4a6a;
+      border-left: 4px solid #2980b9;
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .card.severity-high   { border-left-color: #e74c3c; }
+    .card.severity-medium { border-left-color: #f39c12; }
+    .card.severity-low    { border-left-color: #2ecc71; }
+    .card-category {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #7fb3d3;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .card-content {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #e8f4f8;
+      margin-bottom: 10px;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #5b8aab;
+      border-top: 1px solid #1a3a5c;
+      padding-top: 8px;
+    }
+
+    /* ── 空狀態 ── */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #5b8aab;
+    }
+    .empty-state .icon { font-size: 48px; margin-bottom: 16px; }
+    .empty-state h2 { font-size: 18px; margin-bottom: 8px; }
+    .empty-state p { font-size: 13px; }
+
+    /* ── JSON 預覽 ── */
+    #json-preview {
+      display: none;
+      background: #0d1b2a;
+      border: 1px solid #2c4a6a;
+      border-radius: 6px;
+      padding: 16px;
+      margin-top: 20px;
+      font-family: 'Consolas', monospace;
+      font-size: 12px;
+      color: #7fb3d3;
+      max-height: 300px;
+      overflow-y: auto;
+      white-space: pre;
+    }
+  </style>
+</head>
+<body>
+
+<div class="mock-banner">
+  ⚠ 模擬測試環境 ｜ 對應真實看板：https://emic.ttfd.gov.tw/dspost/public/ ｜ A2 Scraper 資料來源：http://localhost:8081/api/disasters
+</div>
+
+<header>
+  <div class="header-left">
+    <h1>臺東縣災害應變中心　災情看板</h1>
+    <div class="subtitle">模擬測試站 — 供 A2 Fire Dept Scraper 開發驗證使用</div>
+  </div>
+  <div class="header-right">
+    <span class="status-badge" id="status-badge">尚未開設</span>
+    <div id="current-time"></div>
+  </div>
+</header>
+
+<div class="control-bar">
+  <label>事件名稱：</label>
+  <input type="text" id="event-name" placeholder="例：0326 花東地震、0410 豪雨特報" />
+  <label>嚴重程度：</label>
+  <select id="severity-level">
+    <option value="high">高（重大災情）</option>
+    <option value="medium" selected>中（一般災情）</option>
+    <option value="low">低（輕微災情）</option>
+  </select>
+  <button class="btn btn-generate" onclick="generateData()">⚡ 產生模擬資料</button>
+  <button class="btn btn-clear" onclick="clearData()">✕ 清除</button>
+  <button class="btn btn-copy" onclick="copyJson()">📋 複製 JSON</button>
+</div>
+
+<main>
+  <div class="board-meta" id="board-meta"></div>
+  <div class="board-grid" id="board-grid">
+    <div class="empty-state" style="grid-column: 1/-1;">
+      <div class="icon">📋</div>
+      <h2>尚未開設應變中心</h2>
+      <p>請輸入事件名稱並按「產生模擬資料」開始測試</p>
+    </div>
+  </div>
+  <pre id="json-preview"></pre>
+</main>
+
+<script>
+const API_URL = 'http://localhost:8081/api/disasters';
+
+// ── 類別資料庫 ──────────────────────────────────────────────
+// 注意：此 CATEGORIES 與 board_data_generator.py 是同一份範本的兩種語言版本。
+// 後端「一鍵產生」(mock server /api/disasters/generate) 用 Python 版；兩邊改範本要一起改。
+const CATEGORIES = {
+  high: [
+    { category: '重要即時訊息', dept: '臺東縣政府',
+      templates: ['【{event}】{desc}，已啟動一級開設，縣長親赴現場督導。', '【{event}】縣府緊急召開應變會議，各單位待命中。'] },
+    { category: '人員傷亡', dept: '臺東縣衛生局',
+      templates: ['【{event}】目前已確認{n}人受傷，{m}人送醫治療，傷況{status}。', '【{event}】傷亡統計持續更新中，已調度{n}輛救護車支援。'] },
+    { category: '消防救災', dept: '臺東縣消防局',
+      templates: ['【{event}】消防局已出動{n}隊，共{m}名消防人員前往現場。', '【{event}】搜救行動持續，已救出{n}名受困民眾。'] },
+  ],
+  medium: [
+    { category: '停班停課', dept: '人事處',
+      templates: ['【{event}】縣府宣布明日停班停課，請各單位依規定辦理。', '【{event}】停班停課期間，各機關輪值人員仍需到班。'] },
+    { category: '維生管線(電力)', dept: '台灣電力股份有限公司臺東區營業處',
+      templates: ['【{event}】台電已派遣應急發電車{n}輛支援受災區域。', '【{event}】部分地區停電，預計{n}小時內恢復供電。'] },
+    { category: '維生管線(自來水)', dept: '台灣自來水股份有限公司第十區管理處',
+      templates: ['【{event}】自來水供應正常，持續監控中。', '【{event}】{area}地區水壓偏低，已派員搶修中。'] },
+    { category: '維生管線(通訊)', dept: '中華電信股份有限公司臺東營運處',
+      templates: ['【{event}】通訊系統正常運作，緊急通聯無虞。', '【{event}】部分基地台受損，已啟動備援系統。'] },
+    { category: '交通運輸(道路)', dept: '交通及養護工程處',
+      templates: ['【{event}】台{road}線{km}公里處{desc}，已封路並設置替代道路。', '【{event}】縣道{road}號受損，工程人員正積極搶修。'] },
+    { category: '交通運輸(鐵路、公車、船班、航空)', dept: '觀光發展處',
+      templates: ['【{event}】台鐵部分班次停駛，請民眾注意最新公告。', '【{event}】蘭嶼、綠島船班暫停，待海況好轉後恢復。'] },
+    { category: '土石流警戒', dept: '農業處',
+      templates: ['【{event}】縣內{n}條土石流潛勢溪流發布警戒，請民眾勿靠近。', '【{event}】農業處加強巡視土石流潛勢區，必要時強制疏散。'] },
+    { category: '水位警戒', dept: '建設處',
+      templates: ['【{event}】卑南溪水位已達警戒水位，持續監控中。', '【{event}】縣內主要河川水位上漲，已通報下游居民。'] },
+  ],
+  low: [
+    { category: '疏散撤離', dept: '民政處',
+      templates: ['【{event}】{area}低窪地區居民已完成疏散，共計{n}人。', '【{event}】收容中心已開設{n}處，容納{m}名民眾。'] },
+    { category: '收容安置', dept: '社會處',
+      templates: ['【{event}】已安置{n}名民眾於{area}避難所，生活物資供應正常。', '【{event}】緊急物資已配送至各收容中心。'] },
+    { category: '學校災損情形', dept: '教育處',
+      templates: ['【{event}】縣內{n}所學校受損，已停課並啟動修復程序。', '【{event}】各校災損評估作業進行中，預計{n}日完成。'] },
+    { category: '環境管理', dept: '臺東縣環境保護局',
+      templates: ['【{event}】環保局已出動清掃車{n}輛進行災後清理。', '【{event}】廢棄物清運作業持續進行中。'] },
+    { category: '港口及漁船災害', dept: '農業處',
+      templates: ['【{event}】已通知漁船回港避風，無漁船在海上作業。', '【{event}】{area}漁港部分設施受損，已封閉修復中。'] },
+    { category: '兵力支援', dept: '陸軍臺東地區指揮部',
+      templates: ['【{event}】已協調{n}名國軍弟兄支援救災工作。', '【{event}】工兵部隊協助道路搶通作業進行中。'] },
+    { category: '海域', dept: '海巡署東部分署',
+      templates: ['【{event}】海巡已派遣{n}艘巡防艇在海域戒備。', '【{event}】海面平靜，持續巡邏監控中。'] },
+    { category: '新聞發佈', dept: '國際發展及計畫處',
+      templates: ['【{event}】縣府將於{n}時舉行記者會，說明災情最新狀況。', '【{event}】最新災情資訊已同步更新至縣府官網。'] },
+  ],
+};
+
+// ── 隨機工具 ──────────────────────────────────────────────
+// 模擬資料也一律用 Web Crypto 的安全亂數（crypto.getRandomValues），不用 Math.random。
+const secureRandomBelow = (n) => {
+  const buf = new Uint32Array(1);
+  const limit = Math.floor(0x100000000 / n) * n; // 拒絕取樣，避免取餘數造成分布偏差
+  do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+  return buf[0] % n;
+};
+const rand = (arr) => arr[secureRandomBelow(arr.length)];
+const randInt = (min, max) => min + secureRandomBelow(max - min + 1);
+
+const AREAS = ['市區', '卑南', '關山', '池上', '成功', '鹿野', '太麻里', '大武', '達仁', '金峰'];
+const STATUSES = ['穩定', '良好', '需持續觀察', '危急'];
+const ROADS = ['9', '11', '197', '20', '198'];
+
+function fillTemplate(tmpl, event) {
+  return tmpl
+    .replace(/{event}/g, event)
+    .replace(/{n}/g, randInt(2, 20))
+    .replace(/{m}/g, randInt(10, 100))
+    .replace(/{area}/g, rand(AREAS))
+    .replace(/{status}/g, rand(STATUSES))
+    .replace(/{km}/g, randInt(50, 200))
+    .replace(/{road}/g, rand(ROADS))
+    .replace(/{desc}/g, rand(['道路坍方', '路面積水', '落石封路', '橋面受損']));
+}
+
+function nowTaiwanStr() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth()+1).padStart(2,'0');
+  const d = String(now.getDate()).padStart(2,'0');
+  const hh = String(now.getHours()).padStart(2,'0');
+  const mm = String(now.getMinutes()).padStart(2,'0');
+  const ss = String(now.getSeconds()).padStart(2,'0');
+  return `${y}-${m}-${d} ${hh}:${mm}:${ss}`;
+}
+
+// ── 產生資料 ──────────────────────────────────────────────
+function generateData() {
+  const eventName = document.getElementById('event-name').value.trim() || '模擬演練';
+  const severity  = document.getElementById('severity-level').value;
+
+  // 依嚴重程度選取類別
+  let pool = [];
+  if (severity === 'high')   pool = [...CATEGORIES.high, ...CATEGORIES.medium, ...CATEGORIES.low];
+  if (severity === 'medium') pool = [...CATEGORIES.medium, ...CATEGORIES.low];
+  if (severity === 'low')    pool = [...CATEGORIES.low];
+
+  const ts = nowTaiwanStr();
+
+  const disasters = pool.map(item => ({
+    category: item.category,
+    content:  fillTemplate(rand(item.templates), eventName),
+    department: item.dept,
+    timestamp: ts,
+  }));
+
+  const payload = {
+    disasters,
+    generated_at: new Date().toISOString(),
+    event_name: eventName,
+    severity,
+  };
+
+  // 同步至 mock server
+  fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  .then(r => r.json())
+  .then(() => {
+    renderBoard(payload);
+    showJson(payload);
+  })
+  .catch(() => {
+    // 即使 server 未啟動，仍顯示本地預覽
+    renderBoard(payload);
+    showJson(payload);
+    document.getElementById('board-meta').textContent +=
+      '　⚠ 無法連線至 mock server（僅本地預覽）';
+  });
+}
+
+function clearData() {
+  const payload = { disasters: [], generated_at: null, event_name: '' };
+  fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  }).catch(() => {});
+  renderBoard(payload);
+  document.getElementById('json-preview').style.display = 'none';
+  document.getElementById('status-badge').textContent = '尚未開設';
+  document.getElementById('status-badge').className = 'status-badge status-idle';
+}
+
+function copyJson() {
+  const pre = document.getElementById('json-preview');
+  if (pre.style.display === 'none' || !pre.textContent) return;
+  navigator.clipboard.writeText(pre.textContent)
+    .then(() => alert('JSON 已複製到剪貼簿'))
+    .catch(() => alert('複製失敗，請手動選取'));
+}
+
+// ── 渲染看板 ──────────────────────────────────────────────
+function renderBoard(payload) {
+  const grid = document.getElementById('board-grid');
+  const meta = document.getElementById('board-meta');
+  const badge = document.getElementById('status-badge');
+
+  if (!payload.disasters || payload.disasters.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+      <div class="icon">📋</div>
+      <h2>尚未開設應變中心</h2>
+      <p>請輸入事件名稱並按「產生模擬資料」開始測試</p>
+    </div>`;
+    meta.textContent = '';
+    badge.textContent = '尚未開設';
+    badge.className = 'status-badge status-idle';
+    return;
+  }
+
+  badge.textContent = `已開設｜${payload.event_name}`;
+  badge.className = 'status-badge status-active';
+  meta.textContent = `事件：${payload.event_name}　｜　共 ${payload.disasters.length} 筆通報　｜　產生時間：${payload.generated_at ? new Date(payload.generated_at).toLocaleString('zh-TW') : '-'}　｜　API：GET ${API_URL}`;
+
+  const severityMap = {
+    '重要即時訊息': 'high', '人員傷亡': 'high', '消防救災': 'high',
+    '停班停課': 'medium', '維生管線(電力)': 'medium', '維生管線(自來水)': 'medium',
+    '維生管線(通訊)': 'medium', '土石流警戒': 'medium', '水位警戒': 'medium',
+    '交通運輸(道路)': 'medium', '交通運輸(鐵路、公車、船班、航空)': 'medium',
+  };
+
+  grid.innerHTML = payload.disasters.map(d => {
+    const sev = severityMap[d.category] || 'low';
+    return `<div class="card severity-${sev}">
+      <div class="card-category">${d.category}</div>
+      <div class="card-content">${d.content}</div>
+      <div class="card-footer">
+        <span>🏢 ${d.department}</span>
+        <span>🕐 ${d.timestamp}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function showJson(payload) {
+  const pre = document.getElementById('json-preview');
+  pre.textContent = JSON.stringify(payload, null, 2);
+  pre.style.display = 'block';
+}
+
+// ── 時鐘 ──────────────────────────────────────────────────
+function updateClock() {
+  document.getElementById('current-time').textContent =
+    new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' });
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ── 初始化：嘗試從 server 載入現有資料 ────────────────────
+fetch(API_URL)
+  .then(r => r.json())
+  .then(data => {
+    if (data.disasters && data.disasters.length > 0) {
+      renderBoard(data);
+      showJson(data);
+      if (data.event_name) {
+        document.getElementById('event-name').value = data.event_name;
+      }
+    }
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>

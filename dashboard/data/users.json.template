@@ -1,0 +1,29 @@
+[
+  {
+    "id": "user_admin",
+    "username": "admin",
+    "password": "$2a$10$EXAMPLE_HASH_REPLACE_ON_FIRST_RUN",
+    "role": "admin",
+    "displayName": "系統管理員",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "active": true
+  },
+  {
+    "id": "user_editor",
+    "username": "editor",
+    "password": "$2a$10$EXAMPLE_HASH_REPLACE_ON_FIRST_RUN",
+    "role": "editor",
+    "displayName": "編輯人員",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "active": true
+  },
+  {
+    "id": "user_reviewer",
+    "username": "reviewer",
+    "password": "$2a$10$EXAMPLE_HASH_REPLACE_ON_FIRST_RUN",
+    "role": "reviewer",
+    "displayName": "審核人員",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "active": true
+  }
+]

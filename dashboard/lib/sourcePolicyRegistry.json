@@ -1,0 +1,161 @@
+{
+  "source_down_statuses": [
+    "down",
+    "error",
+    "failed",
+    "timeout",
+    "unavailable",
+    "degraded"
+  ],
+  "item_ttl_minutes": {
+    "rainfall": 10,
+    "wind": 10,
+    "disasters": 180,
+    "board_tables": 360,
+    "equipment_dispatch": 360,
+    "emergency_setup": 360,
+    "river_levels": 360,
+    "debris_flow": 360,
+    "evacuation_rows": 360,
+    "shelter_rows": 360,
+    "casualty_rows": 360,
+    "climbing_liaison": 360,
+    "fisher_relocation": 360,
+    "flooding": 360,
+    "water_facility": 360,
+    "electricity": 360,
+    "traffic_incidents": 360,
+    "warning_zone": 360,
+    "equipment_dispatch_county_total": 20
+  },
+  "item_fallback_max_age_minutes": {
+    "rainfall": 180,
+    "wind": 180
+  },
+  "item_rules": {
+    "rainfall": {
+      "kind": "list_of_objects",
+      "numeric_min": 0,
+      "numeric_max": 300,
+      "numeric_fields": ["hr1", "hr3", "hr24", "rainfall_10min", "rainfall_1hr", "rainfall_3hr", "rainfall_24hr"]
+    },
+    "wind": {
+      "kind": "list_of_objects",
+      "numeric_min": 0,
+      "numeric_max": 150,
+      "numeric_fields": ["windSpeed", "gust", "wind_speed", "gust_speed"]
+    },
+    "disasters": { "kind": "list_of_objects", "required_fields": ["category", "content"] },
+    "equipment_dispatch": {
+      "kind": "list_of_objects",
+      "numeric_min": 0,
+      "numeric_max": 1000000,
+      "numeric_fields": [
+        "受困人數", "搶救人數", "送水次",
+        "消防人", "消防車", "義消人", "義消車", "民間人", "民間車",
+        "警察人", "警察車", "義警人", "義警車", "民防人", "民防車",
+        "國軍人", "國軍車", "海巡人", "海巡車"
+      ]
+    },
+    "equipment_dispatch_county_total": {
+      "kind": "object",
+      "numeric_min": 0,
+      "numeric_max": 1000000,
+      "numeric_fields": [
+        "受困人數", "搶救人數", "送水次",
+        "消防人", "消防車", "義消人", "義消車", "民間人", "民間車",
+        "警察人", "警察車", "義警人", "義警車", "民防人", "民防車",
+        "國軍人", "國軍車", "海巡人", "海巡車"
+      ]
+    },
+    "emergency_setup": { "kind": "object" },
+    "river_levels": { "kind": "list_of_objects" },
+    "debris_flow": { "kind": "list_of_objects" },
+    "evacuation_rows": { "kind": "list_of_objects" },
+    "shelter_rows": { "kind": "list_of_objects" },
+    "casualty_rows": { "kind": "list_of_objects" },
+    "climbing_liaison": { "kind": "list_of_objects" },
+    "fisher_relocation": { "kind": "list_of_objects" },
+    "flooding": { "kind": "list_of_objects" },
+    "water_facility": { "kind": "list_of_objects" },
+    "electricity": { "kind": "list_of_objects" },
+    "traffic_incidents": { "kind": "list_of_objects" },
+    "warning_zone": { "kind": "string" }
+  },
+  "items": {
+    "rainfall": [
+      { "source_system": "CWA_API", "source_mode": "primary", "locator": "O-A0002-001", "runtime_id": "cwa", "label": "[CWA API] rainfall" },
+      { "source_system": "WEATHER_STORE", "source_mode": "fallback", "locator": "weather_observations", "runtime_id": "weather_store", "label": "[fallback] 氣象排程歷史觀測庫 rainfall" }
+    ],
+    "wind": [
+      { "source_system": "CWA_API", "source_mode": "primary", "locator": "O-A0001-001", "runtime_id": "cwa", "label": "[CWA API] wind" },
+      { "source_system": "WEATHER_STORE", "source_mode": "fallback", "locator": "weather_observations", "runtime_id": "weather_store", "label": "[fallback] 氣象排程歷史觀測庫 wind" }
+    ],
+    "board_tables": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "EOC_BOARD_DB_URL", "runtime_id": "db", "label": "災情看板正式資料庫" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/*.tsv", "runtime_id": "tsv", "label": "災情看板匯出快照" }
+    ],
+    "disasters": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "eventdetail", "runtime_id": "db", "label": "[TTFD board database] disasters" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/eventdetail.tsv", "runtime_id": "tsv", "label": "[fallback] TTFD board snapshot" },
+      { "source_system": "TTFD_BOARD_WEB", "source_mode": "fallback", "locator": "TTFD_BOARD_URL", "runtime_id": "web", "label": "[fallback] TTFD board web scraper" }
+    ],
+    "equipment_dispatch": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "rescue", "runtime_id": "db", "label": "災情看板 rescue 表" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/rescue.tsv", "runtime_id": "tsv", "label": "災情看板 rescue 匯出快照" },
+      { "source_system": "EMIC_A3", "source_mode": "fallback", "locator": "ERA2_A3", "runtime_id": "emic", "label": "EMIC A3 出動人車裝備通報表" }
+    ],
+    "emergency_setup": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "citycenter", "runtime_id": "db", "label": "災情看板 citycenter 表" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/citycenter.tsv", "runtime_id": "tsv", "label": "災情看板 citycenter 匯出快照" }
+    ],
+    "river_levels": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "river", "runtime_id": "db", "label": "災情看板 river 表" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/river.tsv", "runtime_id": "tsv", "label": "災情看板 river 匯出快照" }
+    ],
+    "debris_flow": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "stoneyellow/stonered", "runtime_id": "db", "label": "災情看板土石流表" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/stone*.tsv", "runtime_id": "tsv", "label": "災情看板土石流匯出快照" }
+    ],
+    "evacuation_rows": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "evacuation", "runtime_id": "db", "label": "災情看板 evacuation 表" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/evacuation.tsv", "runtime_id": "tsv", "label": "災情看板 evacuation 匯出快照" }
+    ],
+    "shelter_rows": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "shelter", "runtime_id": "db", "label": "災情看板 shelter 表" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/shelter.tsv", "runtime_id": "tsv", "label": "災情看板 shelter 匯出快照" }
+    ],
+    "casualty_rows": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "casualties", "runtime_id": "db", "label": "災情看板 casualties 表" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/casualties.tsv", "runtime_id": "tsv", "label": "災情看板 casualties 匯出快照" }
+    ],
+    "climbing_liaison": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "mountcontact", "runtime_id": "db", "label": "災情看板 mountcontact 表" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/mountcontact.tsv", "runtime_id": "tsv", "label": "災情看板 mountcontact 匯出快照" }
+    ],
+    "fisher_relocation": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "fisherman", "runtime_id": "db", "label": "災情看板 fisherman 表" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/fisherman.tsv", "runtime_id": "tsv", "label": "災情看板 fisherman 匯出快照" }
+    ],
+    "flooding": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "floodview", "runtime_id": "db", "label": "災情看板 floodview 表" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/floodview.tsv", "runtime_id": "tsv", "label": "災情看板 floodview 匯出快照" }
+    ],
+    "water_facility": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "water", "runtime_id": "db", "label": "災情看板 water 表" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/water.tsv", "runtime_id": "tsv", "label": "災情看板 water 匯出快照" }
+    ],
+    "electricity": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "electricity", "runtime_id": "db", "label": "災情看板 electricity 表" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/electricity.tsv", "runtime_id": "tsv", "label": "災情看板 electricity 匯出快照" }
+    ],
+    "traffic_incidents": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "eventdetail", "runtime_id": "db", "label": "災情看板交通災情" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/eventdetail.tsv", "runtime_id": "tsv", "label": "災情看板交通災情匯出快照" }
+    ],
+    "warning_zone": [
+      { "source_system": "TTFD_BOARD_DB", "source_mode": "primary", "locator": "eventdetail", "runtime_id": "db", "label": "災情看板重要即時訊息" },
+      { "source_system": "TTFD_BOARD_TSV", "source_mode": "fallback", "locator": "backend/data/board_export/eventdetail.tsv", "runtime_id": "tsv", "label": "災情看板重要即時訊息匯出快照" }
+    ]
+  }
+}

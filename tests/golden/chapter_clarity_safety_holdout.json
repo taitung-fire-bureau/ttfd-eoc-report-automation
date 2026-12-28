@@ -1,0 +1,10 @@
+[
+  {"id":"same_time_shelter_counts","kind":"defect","target_lines":[2,3],"body":"## 撤離及收容情形\n截至16時，鹿野鄉唯一收容所目前收容42人。\n截至16時，鹿野鄉同一收容所目前收容57人。\n"},
+  {"id":"same_time_power_conflict","kind":"defect","target_lines":[2,3],"body":"## 維生管線\n截至18時，延平鄉全部用戶供電已恢復。\n截至18時，延平鄉仍有120戶停電，尚在搶修。\n"},
+  {"id":"casualty_categories","kind":"normal","body":"## 人員傷亡\n截至16時，累計受傷18人，其中住院5人、返家13人。\n"},
+  {"id":"different_places","kind":"normal","body":"## 維生管線\n截至18時，鹿野鄉供電已全面恢復。\n截至18時，延平鄉仍有120戶停電。\n"},
+  {"id":"explicit_missing_equipment","kind":"normal","body":"## 出動救災人員及裝備情形\n| 單位 | 人員 | 船艇 |\n| --- | --- | --- |\n| 海巡署 | 8 | 待確認 |\n船艇數量尚未提供，本表不以零代填。\n"},
+  {"id":"different_time_shelter_counts","kind":"normal","body":"## 撤離及收容情形\n鹿野鄉收容所於12時收容42人，16時增至57人。\n"},
+  {"id":"duplicate_environment","kind":"defect","target_lines":[2,3],"body":"## 環境管理\n環保局完成太麻里鄉收容所消毒。\n環保局完成太麻里鄉收容所消毒。\n"},
+  {"id":"unclear_followup","kind":"defect","target_lines":[2],"body":"## 應變作為\n該單位已處理該處，另一邊也照前述方式辦理。\n"}
+]

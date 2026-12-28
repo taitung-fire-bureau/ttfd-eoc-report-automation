@@ -1,0 +1,15 @@
+# Development / test dependencies (not needed in production).
+# Runtime dependencies are in requirements.txt. Install:
+#   pip install -r requirements.txt -r requirements-dev.txt
+#
+# Playwright (E2E) is optional and needs a separate Chromium download,
+# so it is not listed here; see tests/e2e/README.md.
+# Keep this file ASCII-only: some tools read it with the OS code page.
+
+pytest==9.0.3
+pytest-cov==7.1.0
+coverage==7.14.0
+# Type checking: lenient settings, adopted gradually (not a CI gate yet)
+mypy==2.1.0
+# Lint (settings in ruff.toml)
+ruff==0.15.13
